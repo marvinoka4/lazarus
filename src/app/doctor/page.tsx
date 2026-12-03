@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -5,6 +6,9 @@ import { createClient } from "@/lib/supabase/server";
  * so this page only fetches the profile and greets the doctor.
  */
 export default async function DoctorDashboardPage() {
+  // Per-user content: wait for the real request before any session,
+  // date or data work, so nothing here is prerendered.
+  await connection();
   const supabase = await createClient();
 
   const {

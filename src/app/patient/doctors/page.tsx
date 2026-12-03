@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 
 import { AvailabilityFilter } from "@/components/availability-filter";
@@ -108,6 +109,9 @@ export default async function DoctorDirectoryPage({
 }: {
   searchParams: SearchParams;
 }) {
+  // Per-user content: wait for the real request before any session,
+  // date or data work, so nothing here is prerendered.
+  await connection();
   const params = await searchParams;
 
   // Invalid values fall back to the defaults, never crash the page.

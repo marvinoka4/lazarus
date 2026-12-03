@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import AppHeader from "@/components/app-header";
@@ -8,6 +9,9 @@ import { createClient } from "@/lib/supabase/server";
  * pages below; everyone else is sent back to the patient area.
  */
 async function DoctorGuard({ children }: { children: React.ReactNode }) {
+  // Per-user content: wait for the real request before any session,
+  // date or data work, so nothing here is prerendered.
+  await connection();
   const supabase = await createClient();
 
   const {

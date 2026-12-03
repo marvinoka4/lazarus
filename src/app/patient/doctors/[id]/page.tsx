@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, Languages, Stethoscope } from "lucide-react";
@@ -37,6 +38,9 @@ export default async function DoctorProfilePage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  // Per-user content: wait for the real request before any session,
+  // date or data work, so nothing here is prerendered.
+  await connection();
   const { id } = await params;
 
   const supabase = await createClient();

@@ -13,7 +13,7 @@ inclusion: always
 
 - Validate all input with zod at the server boundary. Secrets and service keys are only used on the server.
 
-- AI calls go through one server-side module (src/lib/ai) so the provider can be swapped. Planned provider: Amazon Bedrock.
+- AI calls go through one server-side module (src/lib/ai) so the provider can be swapped. Provider: the Anthropic API (model claude-haiku-5-5) via the official @anthropic-ai/sdk, with ANTHROPIC_API_KEY as a server-only env var.
 
 - Video: Daily Prebuilt embed (free tier), finalised in the consultation spec.
 
