@@ -73,12 +73,19 @@ function doctorsArb(now: Date): fc.Arbitrary<DoctorInput[]> {
         fc.constantFrom("English", "Yoruba", "Hausa", "Igbo"),
       ),
       verified: fc.boolean(),
-      slotOffsets: fc.array(arbSlotOffset, { maxLength: 8 }),
+      slotOffsets: fc.array(
+        fc.record({ offset: arbSlotOffset, booked: fc.boolean() }),
+        { maxLength: 8 },
+      ),
     })
     .map((r) => {
-      const slots = r.slotOffsets.map((m) => {
-        const start = new Date(now.getTime() + m * 60_000);
-        return { start, end: new Date(start.getTime() + 30 * 60_000) };
+      const slots = r.slotOffsets.map(({ offset, booked }) => {
+        const start = new Date(now.getTime() + offset * 60_000);
+        return {
+          start,
+          end: new Date(start.getTime() + 30 * 60_000),
+          booked,
+        };
       });
       return {
         id: r.id,
@@ -126,6 +133,7 @@ function hasQualifyingSlot(
   if (availability === "any") return true;
   const w = windowFor(availability, now);
   return doctor.slots.some((slot) => {
+    if (slot.booked) return false;
     const t = slot.start instanceof Date ? slot.start : new Date(slot.start);
     return t.getTime() > now.getTime() && t.getTime() <= w.end!.getTime();
   });
@@ -227,6 +235,7 @@ describe("filterAndSortDoctors (properties)", () => {
           return;
         }
 
+        const byId = new Map(b.doctors.map((d) => [d.id, d]));
         const w = windowFor(b.availability, b.now);
         for (const r of results) {
           // Under "today"/"next7" a doctor only appears with a next slot,
@@ -235,6 +244,14 @@ describe("filterAndSortDoctors (properties)", () => {
           if (r.nextSlot !== null) {
             expect(r.nextSlot.getTime()).toBeGreaterThan(b.now.getTime());
             expect(r.nextSlot.getTime()).toBeLessThanOrEqual(w.end!.getTime());
+            // The next slot always comes from a free (not booked) slot.
+            const source = byId.get(r.id)!;
+            const nextMs = r.nextSlot.getTime();
+            expect(
+              source.slots.some(
+                (s) => !s.booked && new Date(s.start).getTime() === nextMs,
+              ),
+            ).toBe(true);
           }
         }
       }),

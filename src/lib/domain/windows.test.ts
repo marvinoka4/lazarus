@@ -10,7 +10,7 @@ const NOW_22_58 = new Date("2026-03-10T22:58:00.000Z");
 function doctor(
   id: string,
   fullName: string,
-  slots: { start: string; end: string }[],
+  slots: { start: string; end: string; booked: boolean }[],
 ): DoctorInput {
   return {
     id,
@@ -86,7 +86,11 @@ describe("the day 7 boundary", () => {
 describe("the any time filter", () => {
   it("shows a doctor with no upcoming slots, after doctors with slots", () => {
     const withSlot = doctor("d1", "Ada Obi", [
-      { start: "2026-03-10T23:10:00.000Z", end: "2026-03-11T00:10:00.000Z" },
+      {
+        start: "2026-03-10T23:10:00.000Z",
+        end: "2026-03-11T00:10:00.000Z",
+        booked: false,
+      },
     ]);
     const withoutSlot = doctor("d2", "Bola Ude", []);
     const result = filterAndSortDoctors([withoutSlot, withSlot], {
@@ -104,13 +108,52 @@ describe("the any time filter", () => {
 
   it("keeps nextSlot null when all slots are past or outside the window", () => {
     const past = doctor("d1", "Ada Obi", [
-      { start: "2026-03-10T22:00:00.000Z", end: "2026-03-10T23:00:00.000Z" },
+      {
+        start: "2026-03-10T22:00:00.000Z",
+        end: "2026-03-10T23:00:00.000Z",
+        booked: false,
+      },
     ]);
     const result = filterAndSortDoctors([past], {
       availability: "any",
       now: NOW_22_58,
     });
     expect(result[0].nextSlot).toBeNull();
+  });
+
+  it("ignores booked slots when choosing the next slot", () => {
+    const d = doctor("d1", "Ada Obi", [
+      {
+        start: "2026-03-10T23:10:00.000Z",
+        end: "2026-03-11T00:10:00.000Z",
+        booked: true,
+      },
+      {
+        start: "2026-03-11T09:00:00.000Z",
+        end: "2026-03-11T10:00:00.000Z",
+        booked: false,
+      },
+    ]);
+    const result = filterAndSortDoctors([d], {
+      availability: "any",
+      now: NOW_22_58,
+    });
+    expect(result[0].nextSlot).toEqual(new Date("2026-03-11T09:00:00.000Z"));
+  });
+
+  it("drops a doctor whose only slot is booked under a date filter", () => {
+    const d = doctor("d1", "Ada Obi", [
+      {
+        start: "2026-03-10T23:10:00.000Z",
+        end: "2026-03-11T00:10:00.000Z",
+        booked: true,
+      },
+    ]);
+    const result = filterAndSortDoctors([d], {
+      availability: "next7",
+      now: NOW_22_58,
+    });
+    expect(result).toHaveLength(0);
   });
 });
 

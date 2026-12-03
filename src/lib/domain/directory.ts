@@ -11,6 +11,8 @@ import {
 export interface SlotInput {
   start: string | Date;
   end: string | Date;
+  /** True when an active appointment holds this slot. */
+  booked: boolean;
 }
 
 /** A doctor as supplied by callers. */
@@ -59,7 +61,7 @@ function toDate(value: string | Date): Date {
  *
  * Unverified doctors are always dropped. When a specialty is chosen only
  * exact, case-insensitive, trimmed matches are kept. Slots must start
- * strictly after `now` and inside the availability window. Under "any"
+ * strictly after `now`, inside the availability window and not booked. Under "any"
  * a doctor with no upcoming slot still appears, after doctors that have
  * one. Results are sorted by nextSlot ascending, then full name.
  */
@@ -83,6 +85,7 @@ export function filterAndSortDoctors(
     // Earliest slot that starts strictly after now and is inside the window.
     let nextSlot: Date | null = null;
     for (const slot of doctor.slots) {
+      if (slot.booked) continue;
       const start = toDate(slot.start);
       if (!isInsideWindow(start, window)) continue;
       if (nextSlot === null || start.getTime() < nextSlot.getTime()) {

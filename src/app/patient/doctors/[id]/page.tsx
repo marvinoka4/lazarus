@@ -65,8 +65,9 @@ export default async function DoctorProfilePage({
   // upcoming ones are simply the first rows in order.
   const { data: upcoming } = await supabase
     .from("availability_slots")
-    .select("start_time")
+    .select("start_time, booked")
     .eq("doctor_id", doctor.id)
+    .eq("booked", false)
     .gte("start_time", new Date().toISOString())
     .order("start_time", { ascending: true })
     .limit(6);

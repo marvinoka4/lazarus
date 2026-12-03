@@ -1,0 +1,399 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Install the pdf-lib dependency": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571351
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339586203
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339674144
+      }
+    ],
+    "1.2 Update `.env.example`": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571496
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339586428
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339674245
+      }
+    ],
+    "1.3 Write the tables part of `supabase/migrations/0003_house_call.sql`": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571545
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339586702
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339674378
+      }
+    ],
+    "1.4 Add the three security definer functions to the migration": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571592
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339678763
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339718879
+      }
+    ],
+    "1.5 Add RLS, policies and grants to the migration": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571674
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339722629
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339765843
+      }
+    ],
+    "1.6 Make the foundation filter count only free slots": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571719
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339587062
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339674904
+      }
+    ],
+    "1.7 STOP and ask the user to apply the migration": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571795
+      },
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339772069
+      }
+    ],
+    "2. Checkpoint - Foundation changes": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571867
+      }
+    ],
+    "3.1 Implement the Emergency_Check": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571906
+      }
+    ],
+    "3.2 Write property test for the Emergency_Check": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571945
+      }
+    ],
+    "3.4 Implement the Booking_Model": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339571998
+      }
+    ],
+    "3.5 Write property test for slots with two active appointments": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572034
+      }
+    ],
+    "3.6 Write property test for freeing a slot on cancellation": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572099
+      }
+    ],
+    "3.7 Add the booking validator": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572137
+      }
+    ],
+    "3.9 Implement the booking Server Function": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572187
+      }
+    ],
+    "3.10 Build the booking form on the doctor profile": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572236
+      }
+    ],
+    "3.11 Build the booking confirmation": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572275
+      }
+    ],
+    "4. Checkpoint - Booking": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572346
+      }
+    ],
+    "5.1 Add role-based navigation to the App_Header": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572597
+      }
+    ],
+    "5.3 Build the patient appointments page": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572807
+      }
+    ],
+    "5.4 Extend the doctor consultations page": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572891
+      }
+    ],
+    "6. Checkpoint - Appointment lists": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339572963
+      }
+    ],
+    "7.1 Implement the Room_Access_Rule": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339573023
+      }
+    ],
+    "7.2 Write property test for the Room_Access_Rule": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339573104
+      }
+    ],
+    "7.3 Implement the server-only Daily module": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339573217
+      }
+    ],
+    "7.5 Add the consult layout guard": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339573409
+      }
+    ],
+    "7.6 Extend the proxy for the consult path": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339573511
+      }
+    ],
+    "7.7 Build the Consult_Page": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339573610
+      }
+    ],
+    "8. Checkpoint - Video consultation": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339573820
+      }
+    ],
+    "9.1 Add the completion validators": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339574241
+      }
+    ],
+    "9.3 Build the completion form and Server Function": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339574335
+      }
+    ],
+    "10. Checkpoint - Completion form": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339574430
+      }
+    ],
+    "11.1 Implement `sanitiseForPdf`": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339574493
+      }
+    ],
+    "11.3 Build the health record page": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339574591
+      }
+    ],
+    "11.4 Build the prescription detail page": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339574717
+      }
+    ],
+    "11.5 Build the PDF route handler": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339574821
+      }
+    ],
+    "12. Checkpoint - Health record and PDF": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339575070
+      }
+    ],
+    "13.1 Add the second demo patient to `scripts/seed.ts`": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339575238
+      }
+    ],
+    "13.2 Add the completed demo consultation to `scripts/seed.ts`": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339575555
+      }
+    ],
+    "13.3 Run the seed script": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339575656
+      }
+    ],
+    "14. Checkpoint - Seed data": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339575948
+      }
+    ],
+    "15.1 Add appointment and record isolation checks to `scripts/check-rls.ts`": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339576045
+      }
+    ],
+    "15.2 Add write-denial checks to `scripts/check-rls.ts`": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339576142
+      }
+    ],
+    "15.3 Add profile visibility checks to `scripts/check-rls.ts`": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339576335
+      }
+    ],
+    "15.4 Run the RLS checks": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339576405
+      }
+    ],
+    "16. Checkpoint - RLS checks": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339576509
+      }
+    ],
+    "18. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339576696
+      }
+    ]
+  }
+}

@@ -45,6 +45,7 @@ interface SlotRow {
   doctor_id: string;
   start_time: string;
   end_time: string;
+  booked: boolean;
 }
 
 /**
@@ -64,7 +65,8 @@ async function loadDoctors(now: Date): Promise<DoctorInput[]> {
       .eq("verified", true),
     supabase
       .from("availability_slots")
-      .select("doctor_id, start_time, end_time")
+      .select("doctor_id, start_time, end_time, booked")
+      .eq("booked", false)
       .gte("start_time", now.toISOString()),
   ]);
 
@@ -100,6 +102,7 @@ async function loadDoctors(now: Date): Promise<DoctorInput[]> {
     slots: (slotsByDoctor.get(doctor.id) ?? []).map((slot) => ({
       start: slot.start_time,
       end: slot.end_time,
+      booked: slot.booked,
     })),
   }));
 }
