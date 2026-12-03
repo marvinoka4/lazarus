@@ -49,7 +49,12 @@ export async function proxy(request: NextRequest) {
     return redirect;
   };
 
-  if (!user && (pathname.startsWith("/patient") || pathname.startsWith("/doctor"))) {
+  if (
+    !user &&
+    (pathname.startsWith("/patient") ||
+      pathname.startsWith("/doctor") ||
+      pathname.startsWith("/consult"))
+  ) {
     return redirectResponse("/auth/sign-in");
   }
 

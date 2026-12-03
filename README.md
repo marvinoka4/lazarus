@@ -53,6 +53,8 @@ For judges, start with these two:
 - Patient: `demo.patient@lazarus.ng`
 - Doctor: `demo.doctor@lazarus.ng`
 
+A second patient, `demo.patient2@lazarus.ng`, is also seeded. It is used to check that one patient cannot see another patient's records.
+
 The directory also has seven more seeded doctors, all verified, across several specialties. One further doctor, `gbenga.adesina@lazarus.ng`, is unverified on purpose. The directory filters him out, which proves the filtering works.
 
 ## Licence and pre-existing work

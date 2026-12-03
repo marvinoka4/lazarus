@@ -1,5 +1,22 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.2 Write property test for the Emergency_Check": {
+      "status": "passed",
+      "lastRunTimestamp": 1796340027081
+    },
+    "3.5 Write property test for slots with two active appointments": {
+      "status": "passed",
+      "lastRunTimestamp": 1796340033106
+    },
+    "3.6 Write property test for freeing a slot on cancellation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796340133144
+    },
+    "7.2 Write property test for the Room_Access_Rule": {
+      "status": "passed",
+      "lastRunTimestamp": 1796340663737
+    }
+  },
   "executionHistory": {
     "1.1 Install the pdf-lib dependency": [
       {
@@ -113,6 +130,11 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339772069
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339905565
       }
     ],
     "2. Checkpoint - Foundation changes": [
@@ -120,6 +142,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339571867
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339909587
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339931880
       }
     ],
     "3.1 Implement the Emergency_Check": [
@@ -127,6 +159,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339571906
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339937347
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339991867
       }
     ],
     "3.2 Write property test for the Emergency_Check": [
@@ -134,6 +176,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339571945
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339997425
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340060560
       }
     ],
     "3.4 Implement the Booking_Model": [
@@ -141,6 +193,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339571998
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339937453
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339992014
       }
     ],
     "3.5 Write property test for slots with two active appointments": [
@@ -148,6 +210,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572034
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339997662
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340060642
       }
     ],
     "3.6 Write property test for freeing a slot on cancellation": [
@@ -155,6 +227,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572099
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340066254
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340190960
       }
     ],
     "3.7 Add the booking validator": [
@@ -162,6 +244,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572137
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339937856
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339992405
       }
     ],
     "3.9 Implement the booking Server Function": [
@@ -169,6 +261,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572187
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339998255
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340061399
       }
     ],
     "3.10 Build the booking form on the doctor profile": [
@@ -176,6 +278,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572236
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340066821
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340189917
       }
     ],
     "3.11 Build the booking confirmation": [
@@ -183,6 +295,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572275
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340195845
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340289082
       }
     ],
     "4. Checkpoint - Booking": [
@@ -190,6 +312,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572346
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340294134
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340327437
       }
     ],
     "5.1 Add role-based navigation to the App_Header": [
@@ -197,6 +329,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572597
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340332835
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340440004
       }
     ],
     "5.3 Build the patient appointments page": [
@@ -204,6 +346,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572807
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340333611
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340440175
       }
     ],
     "5.4 Extend the doctor consultations page": [
@@ -211,6 +363,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572891
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340334010
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340441252
       }
     ],
     "6. Checkpoint - Appointment lists": [
@@ -218,6 +380,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339572963
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340446958
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340502369
       }
     ],
     "7.1 Implement the Room_Access_Rule": [
@@ -225,6 +397,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339573023
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340507107
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340630574
       }
     ],
     "7.2 Write property test for the Room_Access_Rule": [
@@ -232,6 +414,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339573104
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340637123
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340742673
       }
     ],
     "7.3 Implement the server-only Daily module": [
@@ -239,6 +431,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339573217
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340508002
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340631308
       }
     ],
     "7.5 Add the consult layout guard": [
@@ -246,6 +448,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339573409
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340508706
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340631754
       }
     ],
     "7.6 Extend the proxy for the consult path": [
@@ -253,6 +465,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339573511
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340509476
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340632595
       }
     ],
     "7.7 Build the Consult_Page": [
@@ -260,6 +482,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339573610
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340637726
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340743143
       }
     ],
     "8. Checkpoint - Video consultation": [
@@ -267,6 +499,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339573820
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340748221
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340788446
       }
     ],
     "9.1 Add the completion validators": [
@@ -274,6 +516,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339574241
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340793252
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340828415
       }
     ],
     "9.3 Build the completion form and Server Function": [
@@ -281,6 +533,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339574335
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340832643
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340911730
       }
     ],
     "10. Checkpoint - Completion form": [
@@ -288,6 +550,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339574430
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340916723
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340949614
       }
     ],
     "11.1 Implement `sanitiseForPdf`": [
@@ -295,6 +567,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339574493
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340955502
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341024233
       }
     ],
     "11.3 Build the health record page": [
@@ -302,6 +584,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339574591
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340955608
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341024421
       }
     ],
     "11.4 Build the prescription detail page": [
@@ -309,6 +601,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339574717
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340956231
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341025368
       }
     ],
     "11.5 Build the PDF route handler": [
@@ -316,6 +618,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339574821
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341029868
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341101491
       }
     ],
     "12. Checkpoint - Health record and PDF": [
@@ -323,6 +635,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339575070
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341107726
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341182233
       }
     ],
     "13.1 Add the second demo patient to `scripts/seed.ts`": [
@@ -330,6 +652,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339575238
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341186766
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341221564
       }
     ],
     "13.2 Add the completed demo consultation to `scripts/seed.ts`": [
@@ -337,6 +669,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339575555
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341226147
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341283920
       }
     ],
     "13.3 Run the seed script": [
@@ -344,6 +686,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339575656
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341290287
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341378089
       }
     ],
     "14. Checkpoint - Seed data": [
@@ -351,6 +703,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339575948
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341383010
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341409599
       }
     ],
     "15.1 Add appointment and record isolation checks to `scripts/check-rls.ts`": [
@@ -358,6 +720,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339576045
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341416247
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341487199
       }
     ],
     "15.2 Add write-denial checks to `scripts/check-rls.ts`": [
@@ -365,6 +737,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339576142
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341491341
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341573326
       }
     ],
     "15.3 Add profile visibility checks to `scripts/check-rls.ts`": [
@@ -372,6 +754,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339576335
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341577696
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341621517
       }
     ],
     "15.4 Run the RLS checks": [
@@ -379,6 +771,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339576405
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341626842
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341682499
       }
     ],
     "16. Checkpoint - RLS checks": [
@@ -386,6 +788,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339576509
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341688920
+      },
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341792028
       }
     ],
     "18. Final checkpoint - Ensure all tests pass": [
@@ -393,6 +805,62 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339576696
+      }
+    ],
+    "1. Migration, dependency and foundation changes": [
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796339905629
+      }
+    ],
+    "3. Booking": [
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340289296
+      }
+    ],
+    "5. Appointment lists and navigation": [
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340441332
+      }
+    ],
+    "7. Video consultation": [
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340743215
+      }
+    ],
+    "9. Completion form": [
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796340911806
+      }
+    ],
+    "11. Health record and PDF": [
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341101582
+      }
+    ],
+    "13. Seed data": [
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341378152
+      }
+    ],
+    "15. RLS checks": [
+      {
+        "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796341682575
       }
     ]
   }

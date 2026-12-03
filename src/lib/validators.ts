@@ -25,6 +25,49 @@ export const directorySearchSchema = z.object({
   availability: z.enum(["any", "today", "next7"]).default("any"),
 });
 
+export const bookingSchema = z.object({
+  slotId: z.uuid("Please choose a valid slot."),
+  symptomText: z
+    .string()
+    .trim()
+    .min(1, "Please describe your symptoms.")
+    .max(1000, "Symptoms must be 1000 characters or fewer."),
+});
+
+const prescriptionField = (label: string) =>
+  z
+    .string()
+    .trim()
+    .min(1, `Please enter the ${label}.`)
+    .max(200, `The ${label} must be 200 characters or fewer.`);
+
+export const prescriptionItemSchema = z.object({
+  medicine: prescriptionField("medicine"),
+  dose: prescriptionField("dose"),
+  frequency: prescriptionField("frequency"),
+  duration: prescriptionField("duration"),
+  instructions: prescriptionField("instructions"),
+});
+
+export const completionSchema = z.object({
+  appointmentId: z.uuid("Please choose a valid appointment."),
+  noteText: z
+    .string()
+    .trim()
+    .min(1, "Please write a consultation note.")
+    .max(5000, "The note must be 5000 characters or fewer."),
+  items: z.array(prescriptionItemSchema).default([]),
+});
+
+export type PrescriptionItemInput = z.input<typeof prescriptionItemSchema>;
+export type PrescriptionItemOutput = z.output<typeof prescriptionItemSchema>;
+
+export type CompletionInput = z.input<typeof completionSchema>;
+export type CompletionOutput = z.output<typeof completionSchema>;
+
+export type BookingInput = z.input<typeof bookingSchema>;
+export type BookingOutput = z.output<typeof bookingSchema>;
+
 export type SignUpInput = z.input<typeof signUpSchema>;
 export type SignUpOutput = z.output<typeof signUpSchema>;
 

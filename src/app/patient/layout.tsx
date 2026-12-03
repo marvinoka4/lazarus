@@ -37,7 +37,7 @@ async function PatientGuard({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-surface">
-      <AppHeader name={name} />
+      <AppHeader name={name} role="patient" />
       <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6">
         {children}
       </main>

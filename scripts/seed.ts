@@ -83,6 +83,14 @@ const DEMO_PATIENT: SeedAccount = {
   fullName: "Adaeze Nwosu",
 };
 
+// A second fictional patient. It lets the RLS checks prove that one
+// patient cannot see another patient's records.
+const SECOND_DEMO_PATIENT: SeedAccount = {
+  email: "demo.patient2@lazarus.ng",
+  password: DEMO_PASSWORD,
+  fullName: "Emeka Okonkwo",
+};
+
 const DOCTORS: SeedDoctor[] = [
   {
     // The demo doctor login, always verified and always holding
@@ -218,6 +226,7 @@ const DOCTORS: SeedDoctor[] = [
 
 const ACCOUNTS: SeedAccount[] = [
   DEMO_PATIENT,
+  SECOND_DEMO_PATIENT,
   ...DOCTORS.map((doctor) => doctor.account),
 ];
 
@@ -350,7 +359,148 @@ async function main(): Promise<void> {
   // time, with on conflict do nothing.
   await seedSlots(userIds, new Date());
 
+  // Step 4: one completed demo consultation in the past, so the
+  // patient record and PDF have something to show.
+  await seedCompletedConsultation(userIds);
+
   console.log("Seed finished.");
+}
+
+// ---------------------------------------------------------------------------
+// Completed demo consultation
+// ---------------------------------------------------------------------------
+
+// A fixed past slot (15 September 2025, 10:00 to 11:00 Lagos time).
+// It is always in the past, and it marks the demo consultation.
+// Built inside the function, because the Lagos offset constant is
+// declared further down the file.
+function pastSlotTimes(): { start: Date; end: Date } {
+  const start = slotStartUtc(2025, 8, 15, 10);
+  return { start, end: new Date(start.getTime() + 3_600_000) };
+}
+
+// Fixed ids make every upsert below land on the same rows, so a
+// second run changes nothing. These are fictional demo ids.
+const DEMO_APPOINTMENT_ID = "5eed0000-0000-4000-8000-000000000001";
+const DEMO_NOTE_ID = "5eed0000-0000-4000-8000-000000000002";
+const DEMO_PRESCRIPTION_ID = "5eed0000-0000-4000-8000-000000000003";
+
+const DEMO_PRESCRIPTION_ITEMS = [
+  {
+    id: "5eed0000-0000-4000-8000-000000000011",
+    medicine: "Paracetamol 500 mg tablets",
+    dose: "1 tablet",
+    frequency: "Every 6 hours if needed",
+    duration: "3 days",
+    instructions: "Take after food. Do not take more than 4 tablets a day.",
+  },
+  {
+    id: "5eed0000-0000-4000-8000-000000000012",
+    medicine: "Oral rehydration salts",
+    dose: "1 sachet in 1 litre of clean water",
+    frequency: "Sip through the day",
+    duration: "2 days",
+    instructions: "Make a fresh jug each day.",
+  },
+];
+
+// Insert the past slot (booked), the completed appointment, the
+// doctor's note and the prescription with its items. Everything is
+// upserted on a fixed key. The slot is the only row that sets
+// booked, and it only touches its own fixed past slot, so the
+// future slots are left alone.
+async function seedCompletedConsultation(
+  userIds: Map<string, string>
+): Promise<void> {
+  const patientId = userIds.get(DEMO_PATIENT.email);
+  const doctorId = userIds.get(DOCTORS[0].account.email);
+  if (!patientId || !doctorId) {
+    throw new Error("Missing demo patient or demo doctor id.");
+  }
+
+  const { start: PAST_SLOT_START, end: PAST_SLOT_END } = pastSlotTimes();
+
+  const { data: slot, error: slotError } = await supabase
+    .from("availability_slots")
+    .upsert(
+      {
+        doctor_id: doctorId,
+        start_time: PAST_SLOT_START.toISOString(),
+        end_time: PAST_SLOT_END.toISOString(),
+        booked: true,
+      },
+      { onConflict: "doctor_id,start_time" }
+    )
+    .select("id")
+    .single();
+  if (slotError || !slot) {
+    throw new Error(
+      `Could not upsert the past demo slot: ${slotError?.message ?? "no row"}`
+    );
+  }
+
+  const { error: appointmentError } = await supabase
+    .from("appointments")
+    .upsert(
+      {
+        id: DEMO_APPOINTMENT_ID,
+        patient_id: patientId,
+        doctor_id: doctorId,
+        slot_id: slot.id,
+        status: "completed",
+        symptom_text:
+          "Mild fever and a sore throat for two days, with a dry cough and feeling tired.",
+        starts_at: PAST_SLOT_START.toISOString(),
+        ends_at: PAST_SLOT_END.toISOString(),
+      },
+      { onConflict: "id" }
+    );
+  if (appointmentError) {
+    throw new Error(
+      `Could not upsert the demo appointment: ${appointmentError.message}`
+    );
+  }
+
+  const { error: noteError } = await supabase.from("consultation_notes").upsert(
+    {
+      id: DEMO_NOTE_ID,
+      appointment_id: DEMO_APPOINTMENT_ID,
+      note: "Two days of sore throat, mild fever and dry cough. Temperature normal today. Advised rest, plenty of fluids and the medicines listed. Return for review if symptoms last more than five days or get worse.",
+    },
+    { onConflict: "appointment_id" }
+  );
+  if (noteError) {
+    throw new Error(`Could not upsert the demo note: ${noteError.message}`);
+  }
+
+  const { error: prescriptionError } = await supabase
+    .from("prescriptions")
+    .upsert(
+      { id: DEMO_PRESCRIPTION_ID, appointment_id: DEMO_APPOINTMENT_ID },
+      { onConflict: "appointment_id" }
+    );
+  if (prescriptionError) {
+    throw new Error(
+      `Could not upsert the demo prescription: ${prescriptionError.message}`
+    );
+  }
+
+  const { error: itemsError } = await supabase
+    .from("prescription_items")
+    .upsert(
+      DEMO_PRESCRIPTION_ITEMS.map((item) => ({
+        ...item,
+        prescription_id: DEMO_PRESCRIPTION_ID,
+      })),
+      { onConflict: "id" }
+    );
+  if (itemsError) {
+    throw new Error(
+      `Could not upsert the demo prescription items: ${itemsError.message}`
+    );
+  }
+
+  console.log("Seeded the completed demo consultation.");
 }
 
 // ---------------------------------------------------------------------------

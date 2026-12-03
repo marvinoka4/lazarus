@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, Languages, Stethoscope } from "lucide-react";
 
-import { formatLagosDateTime } from "@/components/doctor-card";
 import { formatNaira } from "@/lib/domain/money";
 import { createClient } from "@/lib/supabase/server";
+import { BookingForm, type FreeSlot } from "./booking-form";
 
 /** Fields for one verified doctor, joined with the profile name. */
 interface DoctorProfile {
@@ -65,14 +65,15 @@ export default async function DoctorProfilePage({
   // upcoming ones are simply the first rows in order.
   const { data: upcoming } = await supabase
     .from("availability_slots")
-    .select("start_time, booked")
+    .select("id, start_time")
     .eq("doctor_id", doctor.id)
     .eq("booked", false)
     .gte("start_time", new Date().toISOString())
     .order("start_time", { ascending: true })
-    .limit(6);
+    .limit(30);
 
-  const slotTimes: string[] = upcoming?.map((s) => s.start_time) ?? [];
+  const freeSlots: FreeSlot[] =
+    upcoming?.map((s) => ({ id: s.id, startsAt: s.start_time })) ?? [];
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -152,32 +153,12 @@ export default async function DoctorProfilePage({
         </dl>
 
         <h2 className="mt-6 text-base font-semibold leading-[28px] text-ink">
-          Upcoming slots
+          Book a video consultation
         </h2>
-        {slotTimes.length === 0 ? (
-          <p className="text-sm leading-[22px] text-ink-muted">
-            No upcoming slots right now. Check back soon.
-          </p>
-        ) : (
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {slotTimes.map((start) => (
-              <li
-                key={start}
-                className="rounded-input border border-divider bg-surface-subtle px-3 py-2 text-sm leading-[22px] text-ink"
-              >
-                {formatLagosDateTime(new Date(start))}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <span
-          aria-disabled="true"
-          role="button"
-          className="mt-6 flex h-[50px] w-full cursor-not-allowed items-center justify-center rounded-full bg-surface-subtle text-base font-semibold text-ink-placeholder sm:w-44"
-        >
-          Booking coming soon
-        </span>
+        <BookingForm
+          slots={freeSlots}
+          feeKobo={doctor.consultation_fee_kobo}
+        />
       </section>
     </div>
   );

@@ -1,17 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeaderNav from "./header-nav";
+import type { NavRole } from "./nav-links";
 import SignOutButton from "./sign-out-button";
 
 type AppHeaderProps = {
   /** The signed-in user's full name, fetched by the layout. */
   name: string;
+  /** Decides which main links are shown. */
+  role: NavRole;
 };
 
 /**
  * Sticky top header shared by the patient and doctor areas.
  * The name arrives as a prop so the layout does the profile fetch once.
  */
-export default function AppHeader({ name }: AppHeaderProps) {
+export default function AppHeader({ name, role }: AppHeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-divider bg-surface">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
@@ -40,6 +44,7 @@ export default function AppHeader({ name }: AppHeaderProps) {
           <SignOutButton />
         </div>
       </div>
+      <HeaderNav role={role} />
     </header>
   );
 }
