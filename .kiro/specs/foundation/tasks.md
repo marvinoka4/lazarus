@@ -119,7 +119,7 @@ Language: TypeScript in strict mode, per the workspace tech rules.
   - [x] 12.1 Write `scripts/check-rls.ts` and add `npm run test:rls`: signs in as the demo patient and doctor against the real project with `signInWithPassword`, plus a fresh anonymous client, and prints pass or fail for the four checks from the design: (1) the demo patient cannot see the unverified doctor or their slots, (2) the demo patient cannot change their own `role` on `profiles`, (3) the demo doctor cannot set `verified` on their own `doctors` row, (4) an anon client reads nothing from `profiles`, `doctors` and `availability_slots`. Exit non-zero on any failure.
   - _Requirements: 3.2, 3.5, 3.6, 3.9, 7.2_
 
-- [-] 13. Checkpoint - Ensure all tests pass
+- [x] 13. Checkpoint - Ensure all tests pass
   - Run `vitest --run` for the unit and property tests, fix failures, and ask the user if questions arise.
   - Ensure the build compiles with no TypeScript errors.
 
