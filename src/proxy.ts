@@ -33,7 +33,30 @@ export async function proxy(request: NextRequest) {
   );
 
   // Do not add code between createServerClient and auth.getUser().
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // Gate the app areas for signed-out visitors.
+  const { pathname } = request.nextUrl;
+
+  const redirectResponse = (url: string) => {
+    const redirect = NextResponse.redirect(new URL(url, request.url));
+    // Carry the refreshed session cookies onto the redirect response.
+    supabaseResponse.cookies.getAll().forEach(({ name, value, ...options }) =>
+      redirect.cookies.set(name, value, options)
+    );
+    return redirect;
+  };
+
+  if (!user && (pathname.startsWith("/patient") || pathname.startsWith("/doctor"))) {
+    return redirectResponse("/auth/sign-in");
+  }
+
+  // Signed-in users skip the auth screens and land on the patient area.
+  if (user && pathname.startsWith("/auth")) {
+    return redirectResponse("/patient");
+  }
 
   return supabaseResponse;
 }

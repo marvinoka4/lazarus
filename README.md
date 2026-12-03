@@ -6,24 +6,54 @@ Built from scratch during the hackathon. No code from the main CureSync product.
 
 ## Running locally
 
-1. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and publishable key.
-2. Install dependencies:
+You need a free Supabase project. The free tier is enough.
+
+1. Create a Supabase project at [supabase.com](https://supabase.com) and note the project URL and keys from Project Settings > API.
+2. Run the database migration. Open the Supabase SQL editor, paste the contents of `supabase/migrations/0001_foundation.sql`, and run it. You can also run it with the Supabase CLI if you prefer.
+3. Turn off email confirmation. In the Supabase dashboard, go to Authentication, then Providers, then Email, and switch off "Confirm email". Without this, the seeded demo accounts cannot sign in.
+4. Copy `.env.example` to `.env.local` and fill in these values:
+
+   - `NEXT_PUBLIC_SUPABASE_URL`: your project URL.
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: the publishable (anon) key.
+   - `SUPABASE_SERVICE_ROLE_KEY`: the service role key. The server and the seed script use it. Never ship it to the browser.
+   - `CRON_SECRET`: any long random string. The keep-alive cron route checks it.
+
+5. Install dependencies:
 
    ```bash
    npm install
    ```
 
-3. Start the dev app:
+6. Seed the demo data:
+
+   ```bash
+   npm run seed
+   ```
+
+   The script is safe to run more than once. It skips what already exists.
+
+7. Start the dev app:
 
    ```bash
    npm run dev
    ```
 
-4. Run the tests:
+8. Run the tests:
 
    ```bash
    npm test
    ```
+
+## Demo accounts
+
+Every demo account uses the same password: `lazarus-demo`.
+
+For judges, start with these two:
+
+- Patient: `demo.patient@lazarus.ng`
+- Doctor: `demo.doctor@lazarus.ng`
+
+The directory also has seven more seeded doctors, all verified, across several specialties. One further doctor, `gbenga.adesina@lazarus.ng`, is unverified on purpose. The directory filters him out, which proves the filtering works.
 
 ## Licence and pre-existing work
 

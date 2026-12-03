@@ -1,0 +1,504 @@
+{
+  "pbtResults": {
+    "4.4 Write property tests `src/lib/domain/directory.prop.test.ts` with fast-check, minimum 100 iterations, each tagged with the feature and property number:": {
+      "status": "passed",
+      "lastRunTimestamp": 1796163484604
+    }
+  },
+  "executionHistory": {
+    "1. Remove the SQL seed file": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761230
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157777628
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157804489
+      }
+    ],
+    "2.1 Write `supabase/migrations/0001_foundation.sql`: create `public.profiles` (id uuid primary key referencing `auth.users(id)` on delete cascade, role text not null default 'patient' with a check for 'patient' or 'doctor', full_name text not null default '', created_at timestamptz not null default now()), `public.doctors` (id uuid primary key referencing `profiles(id)` on delete cascade, specialty text not null, bio text not null default '', years_of_experience integer not null default 0 with a check for 0 or more, consultation_fee_kobo integer not null with a check for 0 or more, languages text[] not null default '{}', city text not null default '', verified boolean not null default false), and `public.availability_slots` (id uuid primary key default gen_random_uuid(), doctor_id uuid not null referencing `doctors(id)` on delete cascade, start_time timestamptz not null, end_time timestamptz not null with a check that end_time is after start_time).": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761288
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157815303
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157842851
+      }
+    ],
+    "2.2 Add the `handle_new_user` trigger: a `security definer` function on `public` that inserts into `profiles` on every insert to `auth.users`, using `raw_user_meta_data ->> 'full_name'` for the name, with the role defaulting to 'patient'. Application code never inserts into `profiles`.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761330
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157853571
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157914794
+      }
+    ],
+    "2.3 Add the `profiles_guard_role` trigger on update of `public.profiles`: raise an exception when `current_setting('role', true)` is 'authenticated' or 'anon' and the `role` or `id` column changes; let 'service_role' through so the seed script can set doctor roles.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761360
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157927277
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157973746
+      }
+    ],
+    "2.4 Enable row level security on all three tables and add the policies: `profiles_select_own_or_verified_doctor` (own row or verified doctor rows), `profiles_update_own` (own row only), `doctors_select` (verified or own row), `doctors_update_own` (own row only), `slots_select` (own slots, or future slots of verified doctors), `slots_write_own` (own slots). No policy for `anon`, and no insert policy on profiles or doctors for authenticated.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761404
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157980458
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158251580
+      }
+    ],
+    "3.1 Write `scripts/seed.ts` and add `npm run seed` to `package.json` (run with tsx or ts-node, decide based on what is already installed).": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761443
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158259857
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158340747
+      }
+    ],
+    "3.2 Seed 9 doctors: 8 verified covering General practice (2), Paediatrics, Obstetrics and gynaecology, Dermatology, Cardiology, Mental health, plus one more from that set, and 1 unverified General practice doctor. All names, bios, languages and cities are fictional. Set `role = 'doctor'` on the 9 doctor profiles after the users exist (service role passes the guard trigger).": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761475
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158348259
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158423112
+      }
+    ],
+    "3.3 Seed slots: for each verified doctor, one-hour slots from 08:00 to 17:00 Africa/Lagos time (UTC+1) on day offsets 0 to 6, dates computed from the seed run time so filters always have data. The demo doctor gets slots today so the \"Today\" filter always has a result.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761507
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158434377
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158707197
+      }
+    ],
+    "3.4 Update `README.md`: document the Supabase setup steps (create the project, run the migration, switch off email confirmation in Auth settings, set the env vars) and the demo logins for judges. Follow the writing style: British English, short sentences, no em dashes, no hype words.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761536
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158729807
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796159102350
+      }
+    ],
+    "4.1 Write `src/lib/domain/windows.ts` with `lagosDayEnd(now: Date, dayOffset: number): Date` (23:59:59.999 Africa/Lagos, derived by shifting UTC by 60 minutes, no date library) and any small helpers it needs.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761565
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158434594
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158504864
+      }
+    ],
+    "4.2 Write `src/lib/domain/directory.ts` with the types `AvailabilityFilter`, `SlotInput`, `DoctorInput`, `DirectoryEntry` and the pure function `filterAndSortDoctors(doctors, options)`: drop unverified doctors, filter by specialty (case-insensitive trimmed match), apply the window, compute `nextSlot`, sort by nextSlot ascending with nulls last and ties by full name (localeCompare, case-insensitive). No framework imports.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761592
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158735479
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796159110433
+      }
+    ],
+    "4.3 Write unit tests `src/lib/domain/windows.test.ts`: a `now` of 22:58 UTC (23:58 Lagos, inside today), a slot exactly at the window end, the day-7 boundary, and the \"Any time\" null-slot case.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761619
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796159117937
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796162629819
+      }
+    ],
+    "4.4 Write property tests `src/lib/domain/directory.prop.test.ts` with fast-check, minimum 100 iterations, each tagged with the feature and property number:": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761667
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796162638701
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164151823
+      }
+    ],
+    "5.1 Write `src/lib/validators.ts` with `signUpSchema` (fullName trimmed, 1 to 100 characters; email; password min 8), `signInSchema` (email, non-empty password) and `directorySearchSchema` (optional specialty, availability enum defaulting to \"any\").": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761700
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158434633
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158715037
+      }
+    ],
+    "5.2 Write `src/lib/supabase/admin.ts`: service role client built from `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, with `import \"server-only\"` at the top so it can never reach a client bundle.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761730
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158434684
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158723783
+      }
+    ],
+    "6.1 Write `src/app/auth/actions.ts` (\"use server\") with `signInAction` (zod-validated, `auth.signInWithPassword`, read the profile role, redirect to `/patient` or `/doctor`, return an inline error string on failure) and `signUpAction` (zod-validated, `auth.signUp` with `options.data.full_name`, redirect to `/patient`, return field errors).": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761776
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796159124491
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796162634397
+      }
+    ],
+    "6.2 Write `/auth/sign-in` and `/auth/sign-up` pages (full name, email, password on sign-up), styled to the CureSync brand, mobile-first. Sign-up is for patients only; there is no doctor sign-up path anywhere. Show inline errors without redirecting on wrong credentials.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761814
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796162644469
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164156145
+      }
+    ],
+    "7.1 Extend `src/proxy.ts` (Next.js 16 middleware convention, named `proxy` export, check `node_modules/next/dist/docs/` for the current API): keep the existing session refresh; after `getUser()`, redirect signed-out users on `/patient` or `/doctor` paths to `/auth/sign-in`, and signed-in users on `/auth` paths to `/patient`. No role logic in the proxy.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761842
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796159137867
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796162620394
+      }
+    ],
+    "7.2 Write `src/app/patient/layout.tsx` (redirect to `/doctor` when the profile role is doctor) and `src/app/doctor/layout.tsx` (redirect to `/patient` when the role is patient). Both render the shared `AppHeader` from task 8.1.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761886
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796162650847
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164161938
+      }
+    ],
+    "8.1 Write `src/components/app-header.tsx` (server component: reads the profile, renders the CureSync logo from `public/brand/logo-curesync.webp`, the user's name, and the sign-out button) and `src/components/sign-out-button.tsx` (client component: calls `signOut()` on the browser client, then `router.replace('/auth/sign-in')`).": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761913
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796159145572
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796162625096
+      }
+    ],
+    "8.2 Write `/patient` as an empty-state dashboard matching Figma 59193:61451: a prompt and a link to `/patient/doctors`.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761941
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796162655714
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164167173
+      }
+    ],
+    "8.3 Write `/doctor` as a placeholder dashboard showing the doctor's full name from their profile.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157761976
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796162660951
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164172458
+      }
+    ],
+    "9.1 Write `src/components/specialty-chips.tsx` (links that set or clear the `specialty` search param) and the availability selector (three links: \"Any time\", \"Today\", \"Next 7 days\", setting the `availability` search param). No client JavaScript needed; filters work via search params.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157762007
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164178079
+      }
+    ],
+    "9.2 Write `src/components/doctor-card.tsx`: initials avatar on brand 200, full name, specialty, city, next slot in Africa/Lagos time or \"No upcoming slots\", fee via `formatNaira`, link to the profile.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157762035
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164189432
+      }
+    ],
+    "9.3 Write `/patient/doctors` as a server component: validate search params with `directorySearchSchema`, fetch verified doctors with their future slots joined to `profiles` for `full_name`, map to `DoctorInput[]`, call `filterAndSortDoctors`, render the chips, selector and cards. Single column on mobile, two-column grid from tablet up, matching Figma 59193:56871. Show an empty-state message when the filters return nothing.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157762083
+      }
+    ],
+    "10.1 Write `/patient/doctors/[id]` as a server component matching Figma 59819:15458: fetch one doctor, verified only (`notFound()` for anything else, with a custom 404 page), render full name, specialty, bio, years of experience, languages, city, fee in NGN, upcoming slots in chronological order in Africa/Lagos time, and a disabled \"Book\" button labelled \"Booking coming soon\".": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157762116
+      }
+    ],
+    "11.1 Write `src/app/api/cron/keep-alive/route.ts`: verify `Authorization: Bearer ${CRON_SECRET}` (401 otherwise), run `select 1` with the admin client, then for each verified doctor use `missingSlotDays` over day offsets 0 to 6 and insert 08:00 to 17:00 Lagos slots with `on conflict (doctor_id, start_time) do nothing`. Single insert statement per doctor-day. Return 200 with `{ \"ok\": true }`.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157762151
+      },
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164196495
+      }
+    ],
+    "12.1 Write `scripts/check-rls.ts` and add `npm run test:rls`: signs in as the demo patient and doctor against the real project with `signInWithPassword`, plus a fresh anonymous client, and prints pass or fail for the four checks from the design: (1) the demo patient cannot see the unverified doctor or their slots, (2) the demo patient cannot change their own `role` on `profiles`, (3) the demo doctor cannot set `verified` on their own `doctors` row, (4) an anon client reads nothing from `profiles`, `doctors` and `availability_slots`. Exit non-zero on any failure.": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157762184
+      }
+    ],
+    "13. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157762210
+      }
+    ],
+    "14. Checkpoint - Seed and RLS verification": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796157762239
+      }
+    ],
+    "2. Migration: tables, trigger, RLS": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158251680
+      }
+    ],
+    "5. Zod validators and Supabase admin client": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796158723870
+      }
+    ],
+    "3. Seed script and README notes": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796159102442
+      }
+    ],
+    "4. Pure domain module": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164151879
+      }
+    ],
+    "6. Auth pages and actions": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164156182
+      }
+    ],
+    "7. Proxy and layouts": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164161974
+      }
+    ],
+    "8. Shared header and dashboard shells": [
+      {
+        "executionId": "ac61ef89-528c-4218-bba5-b8bd5f8d167f",
+        "chatSessionId": "sess_ac7a954a-ca41-4bb0-ac61-ea8980aeb329",
+        "timestamp": 1796164172498
+      }
+    ]
+  }
+}
