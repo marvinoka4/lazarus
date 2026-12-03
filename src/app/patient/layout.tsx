@@ -1,16 +1,13 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import AppHeader from "@/components/app-header";
 import { createClient } from "@/lib/supabase/server";
 
 /**
- * Server layout for the patient area. It checks the session and role so
- * every page below it can assume a signed-in patient.
+ * Checks the session and role for the patient area, so every page below
+ * it can assume a signed-in patient.
  */
-export default async function PatientLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+async function PatientGuard({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
 
   const {
@@ -41,5 +38,18 @@ export default async function PatientLayout({
         {children}
       </main>
     </div>
+  );
+}
+
+// The session check reads cookies, so it runs inside a Suspense boundary.
+export default function PatientLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-surface" />}>
+      <PatientGuard>{children}</PatientGuard>
+    </Suspense>
   );
 }

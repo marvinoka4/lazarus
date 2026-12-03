@@ -1,16 +1,13 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import AppHeader from "@/components/app-header";
 import { createClient } from "@/lib/supabase/server";
 
 /**
- * Server layout for the doctor area. Only verified doctors reach the
+ * Checks the session and role for the doctor area. Only doctors reach the
  * pages below; everyone else is sent back to the patient area.
  */
-export default async function DoctorLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+async function DoctorGuard({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
 
   const {
@@ -41,5 +38,18 @@ export default async function DoctorLayout({
         {children}
       </main>
     </div>
+  );
+}
+
+// The session check reads cookies, so it runs inside a Suspense boundary.
+export default function DoctorLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-surface" />}>
+      <DoctorGuard>{children}</DoctorGuard>
+    </Suspense>
   );
 }

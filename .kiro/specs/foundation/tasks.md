@@ -96,30 +96,30 @@ Language: TypeScript in strict mode, per the workspace tech rules.
   - [x] 8.3 Write `/doctor` as a placeholder dashboard showing the doctor's full name from their profile.
   - _Requirements: 6.2_
 
-- [ ] 9. Doctor directory page
-  - [-] 9.1 Write `src/components/specialty-chips.tsx` (links that set or clear the `specialty` search param) and the availability selector (three links: "Any time", "Today", "Next 7 days", setting the `availability` search param). No client JavaScript needed; filters work via search params.
+- [x] 9. Doctor directory page
+  - [x] 9.1 Write `src/components/specialty-chips.tsx` (links that set or clear the `specialty` search param) and the availability selector (three links: "Any time", "Today", "Next 7 days", setting the `availability` search param). No client JavaScript needed; filters work via search params.
   - _Requirements: 4.2, 4.3, 4.9_
 
-  - [-] 9.2 Write `src/components/doctor-card.tsx`: initials avatar on brand 200, full name, specialty, city, next slot in Africa/Lagos time or "No upcoming slots", fee via `formatNaira`, link to the profile.
+  - [x] 9.2 Write `src/components/doctor-card.tsx`: initials avatar on brand 200, full name, specialty, city, next slot in Africa/Lagos time or "No upcoming slots", fee via `formatNaira`, link to the profile.
   - _Requirements: 4.5, 4.6, 4.9_
 
-  - [~] 9.3 Write `/patient/doctors` as a server component: validate search params with `directorySearchSchema`, fetch verified doctors with their future slots joined to `profiles` for `full_name`, map to `DoctorInput[]`, call `filterAndSortDoctors`, render the chips, selector and cards. Single column on mobile, two-column grid from tablet up, matching Figma 59193:56871. Show an empty-state message when the filters return nothing.
+  - [x] 9.3 Write `/patient/doctors` as a server component: validate search params with `directorySearchSchema`, fetch verified doctors with their future slots joined to `profiles` for `full_name`, map to `DoctorInput[]`, call `filterAndSortDoctors`, render the chips, selector and cards. Single column on mobile, two-column grid from tablet up, matching Figma 59193:56871. Show an empty-state message when the filters return nothing.
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9_
 
-- [ ] 10. Doctor profile page
-  - [~] 10.1 Write `/patient/doctors/[id]` as a server component matching Figma 59819:15458: fetch one doctor, verified only (`notFound()` for anything else, with a custom 404 page), render full name, specialty, bio, years of experience, languages, city, fee in NGN, upcoming slots in chronological order in Africa/Lagos time, and a disabled "Book" button labelled "Booking coming soon".
+- [x] 10. Doctor profile page
+  - [x] 10.1 Write `/patient/doctors/[id]` as a server component matching Figma 59819:15458: fetch one doctor, verified only (`notFound()` for anything else, with a custom 404 page), render full name, specialty, bio, years of experience, languages, city, fee in NGN, upcoming slots in chronological order in Africa/Lagos time, and a disabled "Book" button labelled "Booking coming soon".
   - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 11. Cron route for keep-alive and slot top-up
-  - [ ] 11.1 Write `src/app/api/cron/keep-alive/route.ts`: verify `Authorization: Bearer ${CRON_SECRET}` (401 otherwise), run `select 1` with the admin client, then for each verified doctor use `missingSlotDays` over day offsets 0 to 6 and insert 08:00 to 17:00 Lagos slots with `on conflict (doctor_id, start_time) do nothing`. Single insert statement per doctor-day. Return 200 with `{ "ok": true }`.
+- [x] 11. Cron route for keep-alive and slot top-up
+  - [x] 11.1 Write `src/app/api/cron/keep-alive/route.ts`: verify `Authorization: Bearer ${CRON_SECRET}` (401 otherwise), run `select 1` with the admin client, then for each verified doctor use `missingSlotDays` over day offsets 0 to 6 and insert 08:00 to 17:00 Lagos slots with `on conflict (doctor_id, start_time) do nothing`. Single insert statement per doctor-day. Return 200 with `{ "ok": true }`.
   - Add `vercel.json` with the daily schedule `5 3 * * *` for the route.
   - _Requirements: 7.6_
 
-- [ ] 12. RLS check script
-  - [~] 12.1 Write `scripts/check-rls.ts` and add `npm run test:rls`: signs in as the demo patient and doctor against the real project with `signInWithPassword`, plus a fresh anonymous client, and prints pass or fail for the four checks from the design: (1) the demo patient cannot see the unverified doctor or their slots, (2) the demo patient cannot change their own `role` on `profiles`, (3) the demo doctor cannot set `verified` on their own `doctors` row, (4) an anon client reads nothing from `profiles`, `doctors` and `availability_slots`. Exit non-zero on any failure.
+- [x] 12. RLS check script
+  - [x] 12.1 Write `scripts/check-rls.ts` and add `npm run test:rls`: signs in as the demo patient and doctor against the real project with `signInWithPassword`, plus a fresh anonymous client, and prints pass or fail for the four checks from the design: (1) the demo patient cannot see the unverified doctor or their slots, (2) the demo patient cannot change their own `role` on `profiles`, (3) the demo doctor cannot set `verified` on their own `doctors` row, (4) an anon client reads nothing from `profiles`, `doctors` and `availability_slots`. Exit non-zero on any failure.
   - _Requirements: 3.2, 3.5, 3.6, 3.9, 7.2_
 
-- [~] 13. Checkpoint - Ensure all tests pass
+- [-] 13. Checkpoint - Ensure all tests pass
   - Run `vitest --run` for the unit and property tests, fix failures, and ask the user if questions arise.
   - Ensure the build compiles with no TypeScript errors.
 
