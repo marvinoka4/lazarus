@@ -8,7 +8,8 @@ inclusion: always
 
 - Supabase: Postgres, Auth and Storage. Row Level Security is enabled on every table, and every table has explicit policies. Use @supabase/ssr for server and browser clients.
 
-- Database changes go in SQL migration files under supabase/migrations. Demo data goes in supabase/seed.sql and is entirely fictional.
+- Every new table needs explicit grants in its migration: service_role gets select, insert, update and delete; authenticated gets only what its RLS policies need; anon gets nothing. This Supabase project does not grant table privileges by default.
+- Database changes go in SQL migration files under supabase/migrations. Demo data comes from scripts/seed.ts (npm run seed) and is entirely fictional.
 
 - Validate all input with zod at the server boundary. Secrets and service keys are only used on the server.
 

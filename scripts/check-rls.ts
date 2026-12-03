@@ -146,8 +146,8 @@ async function checkUnverifiedDoctorHidden(
   // that table decides what the join can see.
   const unverifiedSlots = await patient
     .from("availability_slots")
-    .select("id, doctor_id, doctor!inner(verified)")
-    .eq("doctor.verified", false);
+    .select("id, doctor_id, doctors!inner(verified)")
+    .eq("doctors.verified", false);
   const slotsHidden =
     unverifiedSlots.error === null &&
     (unverifiedSlots.data?.length ?? 0) === 0;

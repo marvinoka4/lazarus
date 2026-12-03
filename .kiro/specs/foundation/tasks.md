@@ -123,7 +123,7 @@ Language: TypeScript in strict mode, per the workspace tech rules.
   - Run `vitest --run` for the unit and property tests, fix failures, and ask the user if questions arise.
   - Ensure the build compiles with no TypeScript errors.
 
-- [~] 14. Checkpoint - Seed and RLS verification
+- [x] 14. Checkpoint - Seed and RLS verification
   - Run `npm run seed` twice to confirm idempotence, then `npm run test:rls` and confirm all four checks pass. Ask the user if questions arise.
 
 ## Notes
