@@ -263,26 +263,26 @@ Rules for the executor:
 - [x] 16. Checkpoint - RLS checks
   - Run `npm run lint`, `npx tsc --noEmit`, `npm test` and `npm run build`. Fix any failures. Ask the user if questions arise.
 
-- [ ] 17. AI summaries (optional, build last, only after groups 1 to 16 work)
-  - [ ]* 17.1 Implement the AI module
+- [x] 17. AI summaries (optional, build last, only after groups 1 to 16 work)
+  - [x]* 17.1 Implement the AI module
     - Create `src/lib/ai/index.ts`, the only module that imports `@anthropic-ai/sdk` (install it only if it is not already a dependency, as it is named in the tech rules). Use model `claude-haiku-5-5`.
     - Export `summariseSymptoms` and `summariseNote`. Return `null` when `ANTHROPIC_API_KEY` is unset, on error, or after a 15 second timeout.
     - The prompt must restate and organise only the given text and never diagnose, name a condition, or suggest a medicine or dose. Run an output check and return `null` when it fails. Keep inputs and outputs out of logs.
     - _Requirements: 13.1, 13.2, 13.3, 13.7, 13.8, 13.9, 13.11, 13.12_
 
-  - [ ]* 17.2 Write unit tests for the AI module
+  - [x]* 17.2 Write unit tests for the AI module
     - Mock the SDK. Cover the unset key, timeout, failed output check and a clean summary.
     - _Requirements: 13.3, 13.8, 13.11_
 
-  - [ ]* 17.3 Show the pre-visit AI summary to doctors
+  - [x]* 17.3 Show the pre-visit AI summary to doctors
     - On the Consult_Page or the doctor consultations list, show the summary labelled "AI summary" next to the original Symptom_Text. Hide it when the function returns `null`.
     - _Requirements: 13.4, 13.6, 13.11_
 
-  - [ ]* 17.4 Show the plain-language recap to patients
+  - [x]* 17.4 Show the plain-language recap to patients
     - On the prescription or consultation view, show the recap labelled "AI summary" next to the doctor's note. When the Symptom_Text contains a Warning_Phrase, show the Emergency_Message before any AI summary.
     - _Requirements: 13.5, 13.6, 13.9, 13.10, 13.11_
 
-- [~] 18. Final checkpoint - Ensure all tests pass
+- [x] 18. Final checkpoint - Ensure all tests pass
   - Run `npm run lint`, `npx tsc --noEmit`, `npm test` and `npm run build`. Ensure all tests pass, ask the user if questions arise. Suggest a commit message in the final report. Do not commit or push.
 
 ## Notes

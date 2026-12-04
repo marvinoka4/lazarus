@@ -1,5 +1,7 @@
 import { connection } from "next/server";
 import Link from "next/link";
+import { Suspense } from "react";
+import { AiSymptomSummary } from "./ai-symptom-summary";
 import { createClient } from "@/lib/supabase/server";
 import { lagosDayEnd } from "@/lib/domain/windows";
 
@@ -137,6 +139,9 @@ export default async function DoctorDashboardPage({
                 <span className="font-medium">Patient&apos;s words: </span>
                 {item.symptom_text}
               </p>
+              <Suspense fallback={null}>
+                <AiSymptomSummary symptomText={item.symptom_text} />
+              </Suspense>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link
                   href={`/consult/${item.id}`}

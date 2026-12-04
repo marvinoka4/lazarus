@@ -12,6 +12,7 @@
     "test:rls": "node --env-file=.env.local --experimental-strip-types scripts/check-rls.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^1.84.0",

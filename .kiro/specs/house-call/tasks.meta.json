@@ -805,6 +805,16 @@
         "executionId": "d932f816-5687-4a2e-bb68-d3fdd963e5ce",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796339576696
+      },
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342886520
+      },
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342950805
       }
     ],
     "1. Migration, dependency and foundation changes": [
@@ -861,6 +871,61 @@
         "executionId": "b765536c-e041-4582-aaa2-d00e17754424",
         "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
         "timestamp": 1796341682575
+      }
+    ],
+    "17.1 Implement the AI module": [
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342677795
+      },
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342779266
+      }
+    ],
+    "17. AI summaries (optional, build last, only after groups 1 to 16 work)": [
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342779307
+      }
+    ],
+    "17.2 Write unit tests for the AI module": [
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342779687
+      },
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342881173
+      }
+    ],
+    "17.3 Show the pre-visit AI summary to doctors": [
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342785419
+      },
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342881268
+      }
+    ],
+    "17.4 Show the plain-language recap to patients": [
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342785573
+      },
+      {
+        "executionId": "9a697bf6-11ac-4564-87ab-5e1c054ca306",
+        "chatSessionId": "sess_1b5e8493-425b-4958-833f-8be1c52ed810",
+        "timestamp": 1796342881304
       }
     ]
   }

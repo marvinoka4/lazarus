@@ -1,10 +1,14 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarClock, FileText } from "lucide-react";
 
 import { formatLagosDateTime } from "@/components/doctor-card";
+import { isAiConfigured } from "@/lib/ai";
+import { checkForEmergency } from "@/lib/domain/emergency";
 import { createClient } from "@/lib/supabase/server";
+import { EmergencyMessage, NoteRecap } from "./note-recap";
 
 /** A related row can come back as one object or a list, so accept both. */
 type OneOrMany<T> = T | T[] | null;
@@ -12,6 +16,7 @@ type OneOrMany<T> = T | T[] | null;
 interface RecordRow {
   id: string;
   starts_at: string;
+  symptom_text: string;
   doctors: {
     specialty: string;
     profiles: { full_name: string } | null;
@@ -25,7 +30,7 @@ function first<T>(value: OneOrMany<T>): T | null {
   return value;
 }
 
-function RecordCard({ row }: { row: RecordRow }) {
+function RecordCard({ row, aiOn }: { row: RecordRow; aiOn: boolean }) {
   const name = row.doctors?.profiles?.full_name?.trim() || "Doctor";
   const specialty = row.doctors?.specialty ?? "";
   const note = first(row.consultation_notes)?.note ?? null;
@@ -62,6 +67,12 @@ function RecordCard({ row }: { row: RecordRow }) {
         )}
       </div>
 
+      {note && aiOn && (
+        <Suspense fallback={null}>
+          <NoteRecap note={note} />
+        </Suspense>
+      )}
+
       {hasPrescription && (
         <Link
           href={`/patient/record/${row.id}`}
@@ -90,7 +101,7 @@ export default async function PatientRecordPage() {
   const { data, error } = await supabase
     .from("appointments")
     .select(
-      "id, starts_at, doctors ( specialty, profiles ( full_name ) ), consultation_notes ( note ), prescriptions ( id )",
+      "id, starts_at, symptom_text, doctors ( specialty, profiles ( full_name ) ), consultation_notes ( note ), prescriptions ( id )",
     )
     .eq("status", "completed")
     .order("starts_at", { ascending: false })
@@ -98,11 +109,25 @@ export default async function PatientRecordPage() {
 
   const rows = data ?? [];
 
+  // The emergency message goes above the whole list, so it always comes
+  // before any AI summary on the page. It is only needed when a recap can
+  // appear. The symptom text itself is never shown here.
+  const aiOn = isAiConfigured();
+  const showEmergency =
+    aiOn &&
+    rows.some(
+      (row) =>
+        first(row.consultation_notes)?.note &&
+        checkForEmergency(row.symptom_text ?? "").flagged,
+    );
+
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="text-[28px] font-semibold leading-[38px] text-ink">
         Health record
       </h1>
+
+      {showEmergency && <EmergencyMessage />}
 
       {error && (
         <p role="alert" className="mt-4 text-sm text-error">
@@ -140,7 +165,7 @@ export default async function PatientRecordPage() {
       {rows.length > 0 && (
         <ul className="mt-6 flex flex-col gap-3">
           {rows.map((row) => (
-            <RecordCard key={row.id} row={row} />
+            <RecordCard key={row.id} row={row} aiOn={aiOn} />
           ))}
         </ul>
       )}
