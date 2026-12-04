@@ -59,8 +59,10 @@ function toDate(value: string | Date): Date {
 /**
  * Filters and sorts doctors for the directory.
  *
- * Unverified doctors are always dropped. When a specialty is chosen only
- * exact, case-insensitive, trimmed matches are kept. Slots must start
+ * Unverified doctors are always dropped. An empty or whitespace-only
+ * specialty is the same as no specialty, so it does not filter. When a
+ * specialty is chosen only exact, case-insensitive, trimmed matches are
+ * kept. Slots must start
  * strictly after `now`, inside the availability window and not booked. Under "any"
  * a doctor with no upcoming slot still appears, after doctors that have
  * one. Results are sorted by nextSlot ascending, then full name.
@@ -71,7 +73,8 @@ export function filterAndSortDoctors(
 ): DirectoryEntry[] {
   const { specialty, availability, now } = options;
   const window = windowFor(availability, now);
-  const wanted = specialty?.trim().toLowerCase();
+  const trimmed = specialty?.trim().toLowerCase();
+  const wanted = trimmed ? trimmed : undefined;
 
   const entries: DirectoryEntry[] = [];
 
@@ -111,18 +114,18 @@ export function filterAndSortDoctors(
   }
 
   entries.sort((a, b) => {
-    if (a.nextSlot === null && b.nextSlot === null) {
-      return a.fullName.localeCompare(b.fullName, undefined, {
-        sensitivity: "base",
-      });
+    if (a.nextSlot === null && b.nextSlot !== null) return 1;
+    if (a.nextSlot !== null && b.nextSlot === null) return -1;
+    if (a.nextSlot !== null && b.nextSlot !== null) {
+      const diff = a.nextSlot.getTime() - b.nextSlot.getTime();
+      if (diff !== 0) return diff;
     }
-    if (a.nextSlot === null) return 1;
-    if (b.nextSlot === null) return -1;
-    const diff = a.nextSlot.getTime() - b.nextSlot.getTime();
-    if (diff !== 0) return diff;
-    return a.fullName.localeCompare(b.fullName, undefined, {
+    const byName = a.fullName.localeCompare(b.fullName, undefined, {
       sensitivity: "base",
     });
+    if (byName !== 0) return byName;
+    // Final tie-break on id so the order never depends on input order.
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
   });
 
   return entries;

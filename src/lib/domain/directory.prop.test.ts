@@ -352,6 +352,143 @@ describe("filterAndSortDoctors (properties)", () => {
   });
 });
 
+/** Blank specialties: empty, or any mix of spaces, tabs and newlines. */
+const arbBlankSpecialty = fc
+  .array(fc.constantFrom(" ", "\t", "\n", "\r"), { maxLength: 6 })
+  .map((chars) => chars.join(""));
+
+describe("filterAndSortDoctors with a blank specialty (properties)", () => {
+  it("[doctor-directory-empty-fix][P1] Blank specialty equals no filter", () => {
+    // Validates: Requirements 1.1, 1.2, 2.1, 2.2
+    fc.assert(
+      fc.property(
+        arbNow.chain((now) =>
+          fc.tuple(
+            fc.constant(now),
+            doctorsArb(now),
+            arbAvailability,
+            arbBlankSpecialty,
+          ),
+        ),
+        ([now, doctors, availability, blank]) => {
+          const withBlank = filterAndSortDoctors(doctors, {
+            specialty: blank,
+            availability,
+            now,
+          });
+          const withNone = filterAndSortDoctors(doctors, {
+            specialty: undefined,
+            availability,
+            now,
+          });
+          expect(withBlank).toEqual(withNone);
+        },
+      ),
+      { numRuns: MIN_RUNS },
+    );
+  });
+});
+
+/** Whitespace padding that is never empty on its own side by design. */
+const arbPadding = arbBlankSpecialty;
+
+describe("filterAndSortDoctors with a non-blank specialty (preservation properties)", () => {
+  it("[doctor-directory-empty-fix][P2] Padding and casing are ignored", () => {
+    // Validates: Requirements 3.1
+    fc.assert(
+      fc.property(
+        arbNow.chain((now) =>
+          fc.tuple(
+            fc.constant(now),
+            doctorsArb(now),
+            arbAvailability,
+            fc.constantFrom(...SPECIALTIES),
+            fc.constantFrom("same", "upper", "lower"),
+            arbPadding,
+            arbPadding,
+          ),
+        ),
+        ([now, doctors, availability, plain, casing, left, right]) => {
+          const variant =
+            casing === "upper"
+              ? plain.toUpperCase()
+              : casing === "lower"
+                ? plain.toLowerCase()
+                : plain;
+          const padded = `${left}${variant}${right}`;
+          const a = filterAndSortDoctors(doctors, {
+            specialty: padded,
+            availability,
+            now,
+          });
+          const b = filterAndSortDoctors(doctors, {
+            specialty: plain,
+            availability,
+            now,
+          });
+          expect(a).toEqual(b);
+        },
+      ),
+      { numRuns: MIN_RUNS },
+    );
+  });
+
+  it("[doctor-directory-empty-fix][P2] Every entry matches the trimmed, lower-cased specialty", () => {
+    // Validates: Requirements 3.1
+    fc.assert(
+      fc.property(
+        arbNow.chain((now) =>
+          fc.tuple(
+            fc.constant(now),
+            doctorsArb(now),
+            arbAvailability,
+            arbSpecialtyInput,
+            arbPadding,
+            arbPadding,
+          ),
+        ),
+        ([now, doctors, availability, specialty, left, right]) => {
+          const results = filterAndSortDoctors(doctors, {
+            specialty: `${left}${specialty}${right}`,
+            availability,
+            now,
+          });
+          for (const r of results) {
+            expect(norm(r.specialty)).toBe(norm(specialty));
+          }
+        },
+      ),
+      { numRuns: MIN_RUNS },
+    );
+  });
+
+  it("[doctor-directory-empty-fix][P2] An unknown specialty returns no doctors", () => {
+    // Validates: Requirements 3.3
+    fc.assert(
+      fc.property(
+        arbNow.chain((now) =>
+          fc.tuple(
+            fc.constant(now),
+            doctorsArb(now),
+            arbAvailability,
+            fc.constantFrom("Astrology", "Podiatry", "Zoology", "Sleep clinic"),
+            arbPadding,
+          ),
+        ),
+        ([now, doctors, availability, unknown, pad]) => {
+          const results = filterAndSortDoctors(doctors, {
+            specialty: `${pad}${unknown}${pad}`,
+            availability,
+            now,
+          });
+          expect(results).toEqual([]);
+        },
+      ),
+      { numRuns: MIN_RUNS },
+    );
+  });
+});
+
 describe("missingSlotDays (properties)", () => {
   it("[foundation][P6] Top-up idempotence", () => {
     // Validates: Requirements 7.6

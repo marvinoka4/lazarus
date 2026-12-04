@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] 1. Write bug condition exploration test
+- [x] 1. Write bug condition exploration test
   - **Property 1: Bug Condition** - Blank specialty removes every doctor
   - **CRITICAL**: This test MUST FAIL on unfixed code. Failure confirms the bug exists.
   - **DO NOT attempt to fix the test or the code when it fails**
@@ -19,7 +19,7 @@
   - _Bug_Condition: isBugCondition(input) where trim(input.specialty) = "" and a verified doctor exists_
   - _Requirements: 1.1, 1.2, 2.1, 2.2_
 
-- [ ] 2. Write preservation property tests (BEFORE implementing fix)
+- [x] 2. Write preservation property tests (BEFORE implementing fix)
   - **Property 2: Preservation** - Non-blank specialty, availability windows and sort order
   - **IMPORTANT**: Follow observation-first methodology
   - Run the existing properties in `src/lib/domain/directory.prop.test.ts` on UNFIXED code and record that they pass (specialty matching with random casing, availability windows, sort order)
@@ -33,9 +33,9 @@
   - Mark task complete when the tests are written, run, and passing on unfixed code
   - _Requirements: 3.1, 3.2, 3.3_
 
-- [ ] 3. Fix for the empty doctor directory
+- [x] 3. Fix for the empty doctor directory
 
-  - [ ] 3.1 Treat a blank specialty as no filter
+  - [x] 3.1 Treat a blank specialty as no filter
     - In `src/lib/domain/directory.ts`, change `filterAndSortDoctors` so `wanted` is the trimmed, lower-cased specialty, or `undefined` when it is `undefined` or empty after trimming
     - Leave the comparison, window and sort logic as they are
     - Update the doc comment: an empty or whitespace-only specialty is the same as no specialty
@@ -45,7 +45,7 @@
     - _Preservation: non-blank specialty matching, availability windows and sort order unchanged_
     - _Requirements: 1.1, 1.2, 2.1, 2.2, 3.1, 3.2_
 
-  - [ ] 3.2 Return a failed state from the loader and log only code and message
+  - [x] 3.2 Return a failed state from the loader and log only code and message
     - Create `src/app/patient/doctors/load-doctors.ts`. Move `loadDoctors`, `DoctorRow`, `SlotRow` and the row mapping out of `page.tsx` without changing the mapping.
     - Return `Promise<{ ok: true; doctors: DoctorInput[] } | { ok: false }>`
     - When either query has an error, call `console.error` once per failing query with a fixed label, `error.code` and `error.message` only. Never log `details`, `hint`, query text, params, user id or row data. Then return `{ ok: false }`.
@@ -62,7 +62,7 @@
     - _Preservation: successful loads return the same doctors as before_
     - _Requirements: 1.3, 2.3, 3.3_
 
-  - [ ] 3.3 Show the failed state in the page
+  - [x] 3.3 Show the failed state in the page
     - In `src/app/patient/doctors/page.tsx`, import `loadDoctors` from `./load-doctors` and branch on `ok`
     - When `ok` is false, skip filtering and show "Could not load doctors. Try again." in the existing empty-state card styling with `role="alert"`
     - Do not show "Clear filters" in the failed state. Keep the specialty and availability controls visible.
@@ -75,7 +75,7 @@
     - _Preservation: genuine empty state, doctor profile page, booking rules and RLS unchanged_
     - _Requirements: 1.3, 2.3, 3.3, 3.4, 3.5, 3.6_
 
-  - [ ] 3.4 Verify bug condition exploration test now passes
+  - [x] 3.4 Verify bug condition exploration test now passes
     - **Property 1: Expected Behavior** - Blank specialty means no filter, and failures are shown as failures
     - **IMPORTANT**: Re-run the SAME tests from task 1. Do NOT write new tests.
     - Run `npx vitest run src/lib/domain`
@@ -83,39 +83,39 @@
     - Also confirm the loader failure tests from task 3.2 pass
     - _Requirements: 2.1, 2.2, 2.3_
 
-  - [ ] 3.5 Verify preservation tests still pass
+  - [x] 3.5 Verify preservation tests still pass
     - **Property 2: Preservation** - Non-blank specialty, availability windows and sort order
     - **IMPORTANT**: Re-run the SAME tests from task 2. Do NOT write new tests.
     - Run `npx vitest run src/lib/domain`
     - **EXPECTED OUTCOME**: Tests PASS (this confirms no regressions)
     - _Requirements: 3.1, 3.2, 3.3_
 
-- [ ] 4. Run the full automated checks
+- [x] 4. Run the full automated checks
   - Never run `git commit` or `git push`. Suggest a commit message at the end and leave committing to the user.
-  - [ ] 4.1 Run `npm test`
+  - [x] 4.1 Run `npm test`
     - All unit and property-based tests pass, including the existing booking and cancel tests (requirement 3.5)
     - _Requirements: 3.5_
-  - [ ] 4.2 Run `npm run lint`
+  - [x] 4.2 Run `npm run lint`
     - No errors in the changed or new files
-  - [ ] 4.3 Run `npm run build`
+  - [x] 4.3 Run `npm run build`
     - The build and type check pass. This confirms `page.tsx` and `load-doctors.ts` compile in strict mode.
-  - [ ] 4.4 Run `npm run test:rls`
+  - [x] 4.4 Run `npm run test:rls`
     - The row level security check passes and no migration or grant changed (requirement 3.6)
     - This needs `.env.local` and the live Supabase project. If it cannot run, report why and do not mark the task done.
     - _Requirements: 3.6_
 
 - [ ] 5. Manual check list (the agent cannot drive a browser, so the user runs these)
   - Start the app with `npm run dev` in your own terminal
-  - [ ] 5.1 Sign in as the demo patient and open `/patient/doctors` with "All" and "Any time". All 8 verified doctors are listed, ordered by next free slot and then name. _Requirements: 2.1_
-  - [ ] 5.2 Choose a specialty chip. Only doctors with that specialty are listed. _Requirements: 3.1_
-  - [ ] 5.3 Choose "Today", then "Next 7 days". Only doctors with a free slot in that window are listed. _Requirements: 3.2_
-  - [ ] 5.4 Pick a specialty and window that match nobody. "No doctors match these filters." and the "Clear filters" link appear. _Requirements: 3.3_
-  - [ ] 5.5 Force a query failure in a local copy (for example an invalid column name), then revert it. "Could not load doctors. Try again." appears, "Clear filters" does not, and the server log shows only an error code and message with no health data. _Requirements: 2.3_
-  - [ ] 5.6 Open `/patient/doctors/[id]` for a verified doctor. Details and free slots show. Then open a made-up id and check the not-found page shows. _Requirements: 3.4_
-  - [ ] 5.7 Book a slot, then try to book the same slot again. The second attempt is refused. Cancel the booking and check the slot is free again. _Requirements: 3.5_
-  - [ ] 5.8 Check the directory on a narrow phone-width screen, including the failed state text. _Requirements: 2.3_
+  - [~] 5.1 Sign in as the demo patient and open `/patient/doctors` with "All" and "Any time". All 8 verified doctors are listed, ordered by next free slot and then name. _Requirements: 2.1_
+  - [~] 5.2 Choose a specialty chip. Only doctors with that specialty are listed. _Requirements: 3.1_
+  - [~] 5.3 Choose "Today", then "Next 7 days". Only doctors with a free slot in that window are listed. _Requirements: 3.2_
+  - [~] 5.4 Pick a specialty and window that match nobody. "No doctors match these filters." and the "Clear filters" link appear. _Requirements: 3.3_
+  - [~] 5.5 Force a query failure in a local copy (for example an invalid column name), then revert it. "Could not load doctors. Try again." appears, "Clear filters" does not, and the server log shows only an error code and message with no health data. _Requirements: 2.3_
+  - [~] 5.6 Open `/patient/doctors/[id]` for a verified doctor. Details and free slots show. Then open a made-up id and check the not-found page shows. _Requirements: 3.4_
+  - [~] 5.7 Book a slot, then try to book the same slot again. The second attempt is refused. Cancel the booking and check the slot is free again. _Requirements: 3.5_
+  - [~] 5.8 Check the directory on a narrow phone-width screen, including the failed state text. _Requirements: 2.3_
 
-- [ ] 6. Checkpoint - Ensure all tests pass
+- [~] 6. Checkpoint - Ensure all tests pass
   - Ensure `npm test`, `npm run lint`, `npm run build` and `npm run test:rls` all pass, and report the manual check list as pending for the user
   - Suggest a commit message, for example: "Fix empty doctor directory when no specialty is chosen"
   - Ask the user if questions arise

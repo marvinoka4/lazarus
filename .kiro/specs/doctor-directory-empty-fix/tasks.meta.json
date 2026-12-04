@@ -1,0 +1,279 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "Counterexample: now=2024-01-01T00:00:00.000Z, one verified doctor \"Ada Eze\" (General practice) with a free slot at 00:01, availability \"today\", specialty \"\". filterAndSortDoctors returns [] but the result with specialty undefined has one entry.",
+      "lastRunTimestamp": 1796371069979
+    },
+    "2. Write preservation property tests (BEFORE implementing fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796371129662
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028370
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371036177
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371082330
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028417
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371082887
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371140805
+      }
+    ],
+    "3.1 Treat a blank specialty as no filter": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028457
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371141452
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371181170
+      }
+    ],
+    "3.2 Return a failed state from the loader and log only code and message": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028489
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371181214
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371263974
+      }
+    ],
+    "3.3 Show the failed state in the page": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028524
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371264511
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371294135
+      }
+    ],
+    "3.4 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028553
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371293562
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371317311
+      }
+    ],
+    "3.5 Verify preservation tests still pass": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028590
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371317862
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373580578
+      }
+    ],
+    "4.1 Run `npm test`": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028629
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373581069
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373600789
+      }
+    ],
+    "4.2 Run `npm run lint`": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028651
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373601356
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373622061
+      }
+    ],
+    "4.3 Run `npm run build`": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028671
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373621607
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373650337
+      }
+    ],
+    "4.4 Run `npm run test:rls`": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028693
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373650882
+      },
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373698339
+      }
+    ],
+    "5.1 Sign in as the demo patient and open `/patient/doctors` with \"All\" and \"Any time\". All 8 verified doctors are listed, ordered by next free slot and then name. _Requirements: 2.1_": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028750
+      }
+    ],
+    "5.2 Choose a specialty chip. Only doctors with that specialty are listed. _Requirements: 3.1_": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028779
+      }
+    ],
+    "5.3 Choose \"Today\", then \"Next 7 days\". Only doctors with a free slot in that window are listed. _Requirements: 3.2_": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028813
+      }
+    ],
+    "5.4 Pick a specialty and window that match nobody. \"No doctors match these filters.\" and the \"Clear filters\" link appear. _Requirements: 3.3_": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028838
+      }
+    ],
+    "5.5 Force a query failure in a local copy (for example an invalid column name), then revert it. \"Could not load doctors. Try again.\" appears, \"Clear filters\" does not, and the server log shows only an error code and message with no health data. _Requirements: 2.3_": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028859
+      }
+    ],
+    "5.6 Open `/patient/doctors/[id]` for a verified doctor. Details and free slots show. Then open a made-up id and check the not-found page shows. _Requirements: 3.4_": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028884
+      }
+    ],
+    "5.7 Book a slot, then try to book the same slot again. The second attempt is refused. Cancel the booking and check the slot is free again. _Requirements: 3.5_": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028903
+      }
+    ],
+    "5.8 Check the directory on a narrow phone-width screen, including the failed state text. _Requirements: 2.3_": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028927
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796371028957
+      }
+    ],
+    "3. Fix for the empty doctor directory": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373580637
+      }
+    ],
+    "4. Run the full automated checks": [
+      {
+        "executionId": "4b259c94-84b5-48eb-b7bc-baa43a5ea6a2",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796373698391
+      }
+    ]
+  }
+}

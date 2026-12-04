@@ -4,12 +4,10 @@ import Link from "next/link";
 import { AvailabilityFilter } from "@/components/availability-filter";
 import DoctorCard from "@/components/doctor-card";
 import { SpecialtyChips } from "@/components/specialty-chips";
-import { createClient } from "@/lib/supabase/server";
-import {
-  type DoctorInput,
-  filterAndSortDoctors,
-} from "@/lib/domain/directory";
+import { filterAndSortDoctors } from "@/lib/domain/directory";
 import { directorySearchSchema } from "@/lib/validators";
+
+import { loadDoctors } from "./load-doctors";
 
 /**
  * Patient doctor directory (Figma 59193:56871).
@@ -27,85 +25,6 @@ function firstValue(value: string | string[] | undefined): string {
 type SearchParams = Promise<{
   [key: string]: string | string[] | undefined;
 }>;
-
-/** Rows returned by the doctors query, joined to profiles. */
-interface DoctorRow {
-  id: string;
-  specialty: string;
-  bio: string;
-  years_of_experience: number;
-  consultation_fee_kobo: number;
-  languages: string[] | null;
-  city: string;
-  verified: boolean;
-  profiles: { full_name: string } | null;
-}
-
-interface SlotRow {
-  doctor_id: string;
-  start_time: string;
-  end_time: string;
-  booked: boolean;
-}
-
-/**
- * Loads verified doctors with their future slots, as DoctorInput[].
- * Both queries rely on the RLS read policies: patients can see
- * verified doctors and their future slots only.
- */
-async function loadDoctors(now: Date): Promise<DoctorInput[]> {
-  const supabase = await createClient();
-
-  const [doctorResult, slotResult] = await Promise.all([
-    supabase
-      .from("doctors")
-      .select(
-        "id, specialty, bio, years_of_experience, consultation_fee_kobo, languages, city, verified, profiles(full_name)",
-      )
-      .eq("verified", true),
-    supabase
-      .from("availability_slots")
-      .select("doctor_id, start_time, end_time, booked")
-      .eq("booked", false)
-      .gte("start_time", now.toISOString()),
-  ]);
-
-  if (doctorResult.error || slotResult.error) {
-    // A failed read just yields an empty directory; the page still
-    // renders rather than crashing.
-    return [];
-  }
-
-  const doctors = (doctorResult.data ?? []) as unknown as DoctorRow[];
-  const slots = (slotResult.data ?? []) as unknown as SlotRow[];
-
-  const slotsByDoctor = new Map<string, SlotRow[]>();
-  for (const slot of slots) {
-    const list = slotsByDoctor.get(slot.doctor_id);
-    if (list) {
-      list.push(slot);
-    } else {
-      slotsByDoctor.set(slot.doctor_id, [slot]);
-    }
-  }
-
-  return doctors.map((doctor): DoctorInput => ({
-    id: doctor.id,
-    fullName: doctor.profiles?.full_name ?? "Doctor",
-    specialty: doctor.specialty,
-    city: doctor.city,
-    bio: doctor.bio,
-    yearsOfExperience: doctor.years_of_experience,
-    consultationFeeKobo: doctor.consultation_fee_kobo,
-    languages: doctor.languages ?? [],
-    verified: doctor.verified,
-    slots: (slotsByDoctor.get(doctor.id) ?? []).map((slot) => ({
-      start: slot.start_time,
-      end: slot.end_time,
-      booked: slot.booked,
-    })),
-  }));
-}
 
 export default async function DoctorDirectoryPage({
   searchParams,
@@ -127,12 +46,11 @@ export default async function DoctorDirectoryPage({
     : { specialty: "", availability: "any" as const };
 
   const now = new Date();
-  const doctors = await loadDoctors(now);
-  const entries = filterAndSortDoctors(doctors, {
-    specialty,
-    availability,
-    now,
-  });
+  const loaded = await loadDoctors(now);
+  // A failed load is shown as a failure, not as an empty result.
+  const entries = loaded.ok
+    ? filterAndSortDoctors(loaded.doctors, { specialty, availability, now })
+    : [];
 
   const hasFilters = specialty !== "" || availability !== "any";
 
@@ -158,7 +76,16 @@ export default async function DoctorDirectoryPage({
         />
       </div>
 
-      {entries.length === 0 ? (
+      {!loaded.ok ? (
+        <div
+          role="alert"
+          className="rounded-card border border-divider bg-surface-subtle px-4 py-12 text-center"
+        >
+          <p className="text-base leading-7 text-ink-muted">
+            Could not load doctors. Try again.
+          </p>
+        </div>
+      ) : entries.length === 0 ? (
         <div className="rounded-card border border-divider bg-surface-subtle px-4 py-12 text-center">
           <p className="text-base leading-7 text-ink-muted">
             No doctors match these filters.
