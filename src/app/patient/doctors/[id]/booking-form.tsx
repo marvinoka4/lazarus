@@ -7,6 +7,7 @@ import { AlertTriangle, CalendarClock, Check } from "lucide-react";
 import { formatLagosDateTime } from "@/components/doctor-card";
 import { resetForm } from "@/lib/domain/booking-form-state";
 import { checkForEmergency } from "@/lib/domain/emergency";
+import { initials } from "@/lib/domain/initials";
 import { formatNaira } from "@/lib/domain/money";
 import { bookAppointmentAction } from "./actions";
 
@@ -53,18 +54,6 @@ function groupByDay(slots: FreeSlot[]) {
   return groups;
 }
 
-/** Up to two initials from a name, ignoring a leading "Dr". */
-function initialsOf(name: string): string {
-  const parts = name
-    .replace(/^dr\.?\s+/i, "")
-    .split(/\s+/)
-    .filter(Boolean);
-  return parts
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
-
 /**
  * Shown after a successful booking. Uses only the doctor's name and the
  * Appointment's start time. The symptom text is never shown here.
@@ -106,7 +95,7 @@ function BookingConfirmation({
             aria-hidden="true"
             className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-200 text-sm font-medium text-brand-900"
           >
-            {initialsOf(booked.doctorName)}
+            {initials(booked.doctorName)}
           </span>
           <div>
             <p className="text-sm font-medium leading-[22px] text-ink">

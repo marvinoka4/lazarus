@@ -12,8 +12,8 @@ import {
 import {
   formatLagosDate,
   formatLagosDateTime,
-  initials,
 } from "@/components/doctor-card";
+import { initials } from "@/lib/domain/initials";
 import { isAiConfigured } from "@/lib/ai";
 import { createClient } from "@/lib/supabase/server";
 import { NoteRecap } from "./note-recap";

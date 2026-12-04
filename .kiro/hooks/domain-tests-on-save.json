@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Domain tests on save",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run src/lib/domain"
+      },
+      "description": "Runs the domain unit and property tests when a domain file is saved.",
+      "matcher": "src/lib/domain/[^/]+\\.ts$",
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

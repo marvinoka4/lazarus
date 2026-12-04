@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Migration review",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "agent",
+        "prompt": "Review this migration against .kiro/steering/tech.md. Confirm every new table has row level security enabled, explicit policies, and grants (service_role full access, authenticated only what its policies need, anon nothing). List anything missing. Do not apply anything to the database."
+      },
+      "description": "Reviews new migrations for RLS, policies and grants.",
+      "matcher": "supabase/migrations/.+\\.sql$",
+      "enabled": true
+    }
+  ]
+}

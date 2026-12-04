@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, Languages, Stethoscope } from "lucide-react";
 
+import { initials } from "@/lib/domain/initials";
 import { formatNaira } from "@/lib/domain/money";
 import { createClient } from "@/lib/supabase/server";
 import { BookingForm, type FreeSlot } from "./booking-form";
@@ -18,14 +19,6 @@ interface DoctorProfile {
   city: string;
   verified: boolean;
   profiles: { full_name: string } | null;
-}
-
-/** First letters of the first and last name, for the avatar. */
-function initials(fullName: string): string {
-  const parts = fullName.trim().split(/\s+/);
-  const first = parts[0]?.[0] ?? "";
-  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : "";
-  return (first + last).toUpperCase();
 }
 
 /**

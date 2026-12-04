@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Writing style guard",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "agent",
+        "prompt": "Check the user-facing text in the file that was just saved against .kiro/steering/writing.md: no em dashes, British English, no hype words. Fix problems in that file only, then reply in one line with what you changed, or \"No changes needed\"."
+      },
+      "description": "Checks user-facing text against writing.md when a page or component is saved.",
+      "matcher": "src/(app|components)/.+\\.tsx$",
+      "enabled": true
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { AlertCircle, ClipboardList, Phone } from "lucide-react";
 
+import { initials } from "@/lib/domain/initials";
 import { startCall } from "./actions";
 
 const lagosDay = new Intl.DateTimeFormat("en-GB", {
@@ -18,13 +19,6 @@ const lagosTime = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
   minute: "2-digit",
 });
-
-function initials(fullName: string): string {
-  const parts = fullName.trim().split(/\s+/);
-  const first = parts[0]?.[0] ?? "";
-  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : "";
-  return (first + last).toUpperCase();
-}
 
 type Step =
   | { name: "green-room" }

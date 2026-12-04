@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { DirectoryEntry } from "@/lib/domain/directory";
+import { initials } from "@/lib/domain/initials";
 import { formatNaira } from "@/lib/domain/money";
 
 /**
@@ -29,14 +30,6 @@ export function formatLagosDate(date: Date): string {
     month: "short",
     year: "numeric",
   }).format(date);
-}
-
-/** First letters of the first and last name, for the avatar. */
-export function initials(fullName: string): string {
-  const parts = fullName.trim().split(/\s+/);
-  const first = parts[0]?.[0] ?? "";
-  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : "";
-  return (first + last).toUpperCase();
 }
 
 type DoctorCardProps = {

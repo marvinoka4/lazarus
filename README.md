@@ -4,6 +4,8 @@ Lazarus is a Kiroween 2026 entry in the Resurrection category. It brings back tw
 
 Built from scratch during the hackathon. No code from the main CureSync product.
 
+**Live demo:** https://curesync-lazarus.vercel.app (demo logins below)
+
 ## Running locally
 
 You need a free Supabase project. The free tier is enough.
