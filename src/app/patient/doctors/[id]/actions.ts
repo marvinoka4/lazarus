@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { refreshTargetsFor } from "@/lib/domain/refresh-targets";
 import { createClient } from "@/lib/supabase/server";
 import { bookingSchema, type BookingInput } from "@/lib/validators";
 
@@ -81,7 +82,17 @@ export async function bookAppointmentAction(
     .eq("id", booked.doctor_id)
     .single();
 
-  revalidatePath(`/patient/doctors/${booked.doctor_id}`);
+  // Refresh the doctor page, the directory and the appointments list.
+  for (const target of refreshTargetsFor({
+    kind: "book",
+    doctorId: booked.doctor_id,
+  })) {
+    if (target.type) {
+      revalidatePath(target.path, target.type);
+    } else {
+      revalidatePath(target.path);
+    }
+  }
 
   return {
     ok: true,

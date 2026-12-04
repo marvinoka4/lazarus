@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] 1. Write bug condition exploration test
+- [x] 1. Write bug condition exploration test
   - **Property 1: Bug Condition** - Successful bookings and cancellations refresh every affected page
   - **CRITICAL**: This test MUST FAIL on unfixed code. Failure confirms the bug exists.
   - **DO NOT attempt to fix the test or the code when it fails**
@@ -18,7 +18,7 @@
   - Mark the task complete when the tests are written, run, and the failure is documented
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7_
 
-- [ ] 2. Write preservation property tests (BEFORE implementing fix)
+- [x] 2. Write preservation property tests (BEFORE implementing fix)
   - **Property 2: Preservation** - Booking rules and unaffected behaviour are unchanged
   - **IMPORTANT**: Follow the observation-first methodology
   - Observe on UNFIXED code: a booking that fails with each known RPC error code returns its existing message and `revalidatePath` is not called
@@ -36,9 +36,9 @@
   - Mark the task complete when the tests are written, run, and passing on unfixed code
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9_
 
-- [ ] 3. Fix for stale data after booking and cancelling, and the confirmation screen with no way back
+- [x] 3. Fix for stale data after booking and cancelling, and the confirmation screen with no way back
 
-  - [ ] 3.1 Add the pure refresh targets function
+  - [x] 3.1 Add the pure refresh targets function
     - Create `src/lib/domain/refresh-targets.ts` with no framework imports
     - Export `RefreshTarget = { path: string; type?: "page" | "layout" }` and `MutationEvent = { kind: "book"; doctorId: string } | { kind: "cancel" }`
     - `refreshTargetsFor({ kind: "book", doctorId })` returns `/patient/doctors/<doctorId>`, `/patient/doctors` and `/patient/appointments`
@@ -50,7 +50,7 @@
     - _Preservation: Preservation Requirements from design_
     - _Requirements: 2.1, 2.4, 2.5, 2.6, 2.7_
 
-  - [ ] 3.2 Refresh every target in the two Server Actions
+  - [x] 3.2 Refresh every target in the two Server Actions
     - In `src/app/patient/doctors/[id]/actions.ts`, replace the single `revalidatePath` call in `bookAppointmentAction` with a loop over `refreshTargetsFor({ kind: "book", doctorId: booked.doctor_id })`
     - In `src/app/patient/appointments/actions.ts`, replace the single `revalidatePath` call in `cancelAppointmentAction` with a loop over `refreshTargetsFor({ kind: "cancel" })`
     - Before editing, read the revalidation guide in `node_modules/next/dist/docs` and follow it. Pass the `type` argument for the dynamic route pattern. Do not use `refresh()`.
@@ -61,7 +61,7 @@
     - _Preservation: Preservation Requirements from design_
     - _Requirements: 2.1, 2.4, 2.5, 2.6, 2.7, 3.1, 3.5, 3.6_
 
-  - [ ] 3.3 Add the pure form reset helpers
+  - [x] 3.3 Add the pure form reset helpers
     - Create `src/lib/domain/booking-form-state.ts` with no framework imports
     - Define `BookingFormState` with `slotId`, `symptomText`, `showEmergency`, `error`, `fieldErrors` and `booked`
     - `initialFormState()` returns `slotId: ""`, `symptomText: ""`, `showEmergency: false`, `error: null`, `fieldErrors: {}` and `booked: null`
@@ -72,7 +72,7 @@
     - _Preservation: Preservation Requirements from design_
     - _Requirements: 2.2, 2.3_
 
-  - [ ] 3.4 Add "Book another slot" to the confirmation screen
+  - [x] 3.4 Add "Book another slot" to the confirmation screen
     - In `src/app/patient/doctors/[id]/booking-form.tsx`, give `BookingConfirmation` an `onBookAnother` prop and a "Book another slot" button above "View my appointments"
     - Use the outline style, 50px height and a touch target of at least 44px, matching the existing UI primitives
     - In `BookingForm`, pass a handler that applies `resetForm()` to all form state (slot, symptom text, emergency flag, errors, `booked`)
@@ -84,7 +84,7 @@
     - _Preservation: Preservation Requirements from design_
     - _Requirements: 2.2, 2.3, 3.2, 3.3, 3.4, 3.7_
 
-  - [ ] 3.5 Verify bug condition exploration test now passes
+  - [x] 3.5 Verify bug condition exploration test now passes
     - **Property 1: Expected Behavior** - Successful bookings and cancellations refresh every affected page
     - **IMPORTANT**: Re-run the SAME tests from task 1. Do NOT write new tests.
     - The tests from task 1 encode the expected behaviour. When they pass, the expected behaviour is satisfied.
@@ -92,7 +92,7 @@
     - **EXPECTED OUTCOME**: Tests PASS (confirms the bug is fixed)
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7_
 
-  - [ ] 3.6 Verify preservation tests still pass
+  - [x] 3.6 Verify preservation tests still pass
     - **Property 2: Preservation** - Booking rules and unaffected behaviour are unchanged
     - **IMPORTANT**: Re-run the SAME tests from task 2. Do NOT write new tests.
     - Run the preservation property tests from task 2, and `booking-model.prop.test.ts`
@@ -100,20 +100,20 @@
     - Confirm all tests still pass after the fix
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9_
 
-- [ ] 4. Final checks
-  - [ ] 4.1 Run the test suite
+- [x] 4. Final checks
+  - [x] 4.1 Run the test suite
     - Run `npm test` and confirm every test passes
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9_
 
-  - [ ] 4.2 Run the linter
+  - [x] 4.2 Run the linter
     - Run `npm run lint` and fix any errors in the changed files
     - _Requirements: 2.7_
 
-  - [ ] 4.3 Run the production build
+  - [x] 4.3 Run the production build
     - Run `npm run build` and confirm it completes with no type errors (TypeScript strict mode)
     - _Requirements: 2.7_
 
-  - [ ] 4.4 Manual check and wrap-up
+  - [x] 4.4 Manual check and wrap-up
     - If a database is available, run `npm run test:rls` to confirm RLS is unchanged
     - On the running app, check: book a slot, then "Book another slot" shows a blank form without the booked slot. The directory shows the new availability. Cancelling updates the list and the slot reappears on the doctor page and in the directory. Booking the last free slot shows "No upcoming slots right now. Check back soon." Two sessions booking the same slot still give "This slot is no longer free."
     - Do not run `git commit` or `git push`. Suggest a commit message to the user instead.

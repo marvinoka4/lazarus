@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { refreshTargetsFor } from "@/lib/domain/refresh-targets";
 import { createClient } from "@/lib/supabase/server";
 
 /** Result of a cancel attempt. Never contains health data. */
@@ -52,6 +53,13 @@ export async function cancelAppointmentAction(
     return { ok: false, error: messageForCode(error.message) };
   }
 
-  revalidatePath("/patient/appointments");
+  // Refresh the appointments list, every doctor page and the directory.
+  for (const target of refreshTargetsFor({ kind: "cancel" })) {
+    if (target.type) {
+      revalidatePath(target.path, target.type);
+    } else {
+      revalidatePath(target.path);
+    }
+  }
   return { ok: true };
 }

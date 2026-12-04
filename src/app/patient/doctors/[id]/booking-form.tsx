@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AlertTriangle, CalendarClock, Check } from "lucide-react";
 
 import { formatLagosDateTime } from "@/components/doctor-card";
+import { resetForm } from "@/lib/domain/booking-form-state";
 import { checkForEmergency } from "@/lib/domain/emergency";
 import { formatNaira } from "@/lib/domain/money";
 import { bookAppointmentAction } from "./actions";
@@ -68,7 +69,13 @@ function initialsOf(name: string): string {
  * Shown after a successful booking. Uses only the doctor's name and the
  * Appointment's start time. The symptom text is never shown here.
  */
-function BookingConfirmation({ booked }: { booked: BookedDetails }) {
+function BookingConfirmation({
+  booked,
+  onBookAnother,
+}: {
+  booked: BookedDetails;
+  onBookAnother: () => void;
+}) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -131,12 +138,21 @@ function BookingConfirmation({ booked }: { booked: BookedDetails }) {
         </div>
       </div>
 
-      <Link
-        href="/patient/appointments"
-        className="flex h-[50px] w-full items-center justify-center rounded-full bg-brand-700 text-base font-semibold text-ink-on-brand shadow-xs transition-colors hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800"
-      >
-        View my appointments
-      </Link>
+      <div className="flex w-full flex-col gap-3">
+        <button
+          type="button"
+          onClick={onBookAnother}
+          className="flex h-[50px] min-h-11 w-full items-center justify-center rounded-full border border-brand-800 bg-surface text-base font-semibold text-brand-800 transition-colors hover:bg-brand-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800"
+        >
+          Book another slot
+        </button>
+        <Link
+          href="/patient/appointments"
+          className="flex h-[50px] w-full items-center justify-center rounded-full bg-brand-700 text-base font-semibold text-ink-on-brand shadow-xs transition-colors hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800"
+        >
+          View my appointments
+        </Link>
+      </div>
     </div>
   );
 }
@@ -163,15 +179,38 @@ export function BookingForm({
   const [booked, setBooked] = useState<BookedDetails | null>(null);
   const [pending, startTransition] = useTransition();
   const emergencyRef = useRef<HTMLDivElement>(null);
+  const legendRef = useRef<HTMLLegendElement>(null);
+  const focusLegendNext = useRef(false);
 
+  // Slots come only from the `slots` prop, which the server page
+  // supplies afresh after revalidatePath. The form keeps no copy.
   const groups = useMemo(() => groupByDay(slots), [slots]);
 
   useEffect(() => {
     if (showEmergency) emergencyRef.current?.focus();
   }, [showEmergency]);
 
+  // After "Book another slot", move focus to the start of the form.
+  useEffect(() => {
+    if (!booked && focusLegendNext.current) {
+      focusLegendNext.current = false;
+      legendRef.current?.focus();
+    }
+  }, [booked]);
+
+  function bookAnother() {
+    const blank = resetForm();
+    setSlotId(blank.slotId);
+    setSymptomText(blank.symptomText);
+    setShowEmergency(blank.showEmergency);
+    setError(blank.error);
+    setFieldErrors(blank.fieldErrors);
+    setBooked(blank.booked);
+    focusLegendNext.current = true;
+  }
+
   if (booked) {
-    return <BookingConfirmation booked={booked} />;
+    return <BookingConfirmation booked={booked} onBookAnother={bookAnother} />;
   }
 
   function submitBooking() {
@@ -223,7 +262,11 @@ export function BookingForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-2 flex flex-col gap-6">
       <fieldset disabled={locked} className="min-w-0">
-        <legend className="text-sm font-medium leading-[22px] text-ink">
+        <legend
+          ref={legendRef}
+          tabIndex={-1}
+          className="text-sm font-medium leading-[22px] text-ink outline-none"
+        >
           Choose a time (Lagos time)
         </legend>
         <div className="mt-2 flex flex-col gap-4">

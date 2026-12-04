@@ -1,0 +1,233 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "Booking: revalidatePath called only with /patient/doctors/<id> (missing /patient/doctors, /patient/appointments); fast-check counterexample [\"!      !\"]. Cancel: only [\"/patient/appointments\"] recorded; counterexample [\"00000000-0000-4000-8000-000000000000\"]. resetForm: module ./booking-form-state not found.",
+      "lastRunTimestamp": 1796346346025
+    },
+    "2. Write preservation property tests (BEFORE implementing fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796346421900
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288150
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346293599
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346358046
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288189
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346361418
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346432232
+      }
+    ],
+    "3.1 Add the pure refresh targets function": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288220
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346436316
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346480737
+      }
+    ],
+    "3.2 Refresh every target in the two Server Actions": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288248
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346484676
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346536410
+      }
+    ],
+    "3.3 Add the pure form reset helpers": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288268
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346539361
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346578079
+      }
+    ],
+    "3.4 Add \"Book another slot\" to the confirmation screen": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288288
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346581227
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346626300
+      }
+    ],
+    "3.5 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288308
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346629750
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346647326
+      }
+    ],
+    "3.6 Verify preservation tests still pass": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288369
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346650911
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346668420
+      }
+    ],
+    "4.1 Run the test suite": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288390
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346671959
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346692272
+      }
+    ],
+    "4.2 Run the linter": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288420
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346695898
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346714074
+      }
+    ],
+    "4.3 Run the production build": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288447
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346717205
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346742218
+      }
+    ],
+    "4.4 Manual check and wrap-up": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346288474
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346745216
+      },
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346793467
+      }
+    ],
+    "3. Fix for stale data after booking and cancelling, and the confirmation screen with no way back": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346668452
+      }
+    ],
+    "4. Final checks": [
+      {
+        "executionId": "13a48b8a-54d2-457f-b681-5eef9f37c0d7",
+        "chatSessionId": "sess_e61bc20a-9a3f-4745-9b6d-d0ccdfe7230c",
+        "timestamp": 1796346793493
+      }
+    ]
+  }
+}
