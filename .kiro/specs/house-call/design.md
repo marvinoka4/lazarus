@@ -515,7 +515,7 @@ export async function summariseNote(note: string): Promise<SummaryResult | null>
 - The prompt instructs the model to restate and organise only the given text, never to diagnose, name a condition, or suggest a medicine or dose (13.7).
 - An output check (keyword/regex screen for diagnosis- or medicine-like phrasing, or a stricter structured-output schema) runs on the response before it is shown; a failing response is discarded and hidden, original text still shown (13.8, 13.11).
 - A 15 second timeout wraps the API call; on failure or timeout, return `null` (13.11).
-- The Emergency_Message takes priority: if `checkForEmergency` on the patient's `symptom_text` flags it, that message is shown before `summariseSymptoms` is ever shown to that patient (13.10).
+- The Emergency_Message is shown at booking time only (Requirement 4). The health record never shows it (13.10), and the patient recap uses the doctor's note, not the symptom text.
 - Neither function creates or edits a `Prescription` or `Consultation_Note`; both are read-only summarisers called from the page that already has the text.
 - Every AI_Summary render is labelled "AI summary" next to the text (13.6).
 - Inputs and outputs of both functions are kept out of logs, URLs, analytics and error messages (13.12).

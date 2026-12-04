@@ -20,7 +20,7 @@ export default function AppHeader({ name, role }: AppHeaderProps) {
     <header className="sticky top-0 z-40 border-b border-divider bg-surface">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
         <Link
-          href="/patient"
+          href={role === "doctor" ? "/doctor" : "/patient"}
           className="flex min-h-11 shrink-0 items-center"
           aria-label="CureSync home"
         >
@@ -36,7 +36,7 @@ export default function AppHeader({ name, role }: AppHeaderProps) {
 
         <div className="flex min-w-0 items-center gap-4">
           <p
-            className="truncate text-sm font-medium leading-[22px] text-ink"
+            className="hidden truncate text-sm font-medium leading-[22px] text-ink md:block"
             title={name}
           >
             {name}

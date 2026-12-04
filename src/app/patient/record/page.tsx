@@ -2,21 +2,27 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarClock, FileText } from "lucide-react";
-
-import { formatLagosDateTime } from "@/components/doctor-card";
+import {
+  CalendarClock,
+  CalendarDays,
+  ChevronRight,
+  FileText,
+  Pill,
+} from "lucide-react";
+import {
+  formatLagosDate,
+  formatLagosDateTime,
+  initials,
+} from "@/components/doctor-card";
 import { isAiConfigured } from "@/lib/ai";
-import { checkForEmergency } from "@/lib/domain/emergency";
 import { createClient } from "@/lib/supabase/server";
-import { EmergencyMessage, NoteRecap } from "./note-recap";
-
+import { NoteRecap } from "./note-recap";
 /** A related row can come back as one object or a list, so accept both. */
 type OneOrMany<T> = T | T[] | null;
 
 interface RecordRow {
   id: string;
   starts_at: string;
-  symptom_text: string;
   doctors: {
     specialty: string;
     profiles: { full_name: string } | null;
@@ -28,6 +34,63 @@ interface RecordRow {
 function first<T>(value: OneOrMany<T>): T | null {
   if (Array.isArray(value)) return value[0] ?? null;
   return value;
+}
+
+/**
+ * Soft grey summary card (Figma 59193:60856): teal icon tile, title,
+ * subtitle and a chevron. It is a link when `href` is given.
+ */
+function SummaryCard({
+  icon: Icon,
+  title,
+  badge,
+  subtitle,
+  href,
+}: {
+  icon: typeof CalendarDays;
+  title: string;
+  badge?: string;
+  subtitle: string;
+  href?: string;
+}) {
+  const body = (
+    <>
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-input bg-surface text-brand-600">
+        <Icon aria-hidden="true" className="size-6" strokeWidth={1.5} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-2">
+          <span className="text-base font-medium leading-7 text-ink">
+            {title}
+          </span>
+          {badge && (
+            <span className="rounded-full bg-info-bg px-2 py-0.5 text-xs font-medium leading-[18px] text-info">
+              {badge}
+            </span>
+          )}
+        </span>
+        <span className="block text-sm leading-[22px] text-ink-muted">
+          {subtitle}
+        </span>
+      </span>
+      {href && (
+        <ChevronRight
+          aria-hidden="true"
+          className="size-5 shrink-0 self-start text-ink"
+          strokeWidth={1.5}
+        />
+      )}
+    </>
+  );
+  const shared =
+    "flex min-h-[76px] items-center gap-3 rounded-sheet bg-surface-subtle p-4";
+  return href ? (
+    <Link href={href} className={`${shared} hover:bg-divider`}>
+      {body}
+    </Link>
+  ) : (
+    <div className={shared}>{body}</div>
+  );
 }
 
 function RecordCard({ row, aiOn }: { row: RecordRow; aiOn: boolean }) {
@@ -97,57 +160,118 @@ export default async function PatientRecordPage() {
   // date or data work, so nothing here is prerendered.
   await connection();
   const supabase = await createClient();
-
-  const { data, error } = await supabase
-    .from("appointments")
-    .select(
-      "id, starts_at, symptom_text, doctors ( specialty, profiles ( full_name ) ), consultation_notes ( note ), prescriptions ( id )",
-    )
-    .eq("status", "completed")
-    .order("starts_at", { ascending: false })
-    .returns<RecordRow[]>();
-
+  const nowIso = new Date().toISOString();
+  const [
+    {
+      data: { user },
+    },
+    consultations,
+    upcoming,
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase
+      .from("appointments")
+      .select(
+        "id, starts_at, doctors ( specialty, profiles ( full_name ) ), consultation_notes ( note ), prescriptions ( id )",
+      )
+      .eq("status", "completed")
+      .order("starts_at", { ascending: false })
+      .returns<RecordRow[]>(),
+    supabase
+      .from("appointments")
+      .select("starts_at")
+      .eq("status", "booked")
+      .gt("ends_at", nowIso)
+      .order("starts_at", { ascending: true })
+      .limit(1)
+      .returns<{ starts_at: string }[]>(),
+  ]);
+  const { data, error } = consultations;
   const rows = data ?? [];
 
-  // The emergency message goes above the whole list, so it always comes
-  // before any AI summary on the page. It is only needed when a recap can
-  // appear. The symptom text itself is never shown here.
-  const aiOn = isAiConfigured();
-  const showEmergency =
-    aiOn &&
-    rows.some(
-      (row) =>
-        first(row.consultation_notes)?.note &&
-        checkForEmergency(row.symptom_text ?? "").flagged,
-    );
+  const { data: profile } = user
+    ? await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", user.id)
+        .single()
+    : { data: null };
+  const patientName = profile?.full_name?.trim() || user?.email || "Patient";
 
+  const nextStart = upcoming.data?.[0]?.starts_at ?? null;
+  // Rows are newest first, so the first one with a prescription is the latest.
+  const prescribed = rows.filter((row) => first(row.prescriptions) !== null);
+  const lastPrescribed = prescribed[0]?.starts_at ?? null;
+
+  // The text shown here is the doctor's note, never AI text. The emergency
+  // check happens when a visit is booked, not on the record.
+  const aiOn = isAiConfigured();
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="text-[28px] font-semibold leading-[38px] text-ink">
         Health record
       </h1>
 
-      {showEmergency && <EmergencyMessage />}
+      <div className="mt-6 flex items-center gap-4">
+        <span
+          aria-hidden="true"
+          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-brand-200 text-xl font-semibold text-brand-800"
+        >
+          {initials(patientName)}
+        </span>
+        <p className="min-w-0 break-words text-lg font-medium leading-7 text-ink">
+          {patientName}
+        </p>
+      </div>
 
+      <div className="mt-6 flex flex-col gap-3">
+        <SummaryCard
+          icon={CalendarDays}
+          title="Appointments"
+          subtitle={
+            nextStart
+              ? `Next: ${formatLagosDateTime(new Date(nextStart))}`
+              : "None booked"
+          }
+          href="/patient/appointments"
+        />
+        <SummaryCard
+          icon={Pill}
+          title="Prescriptions"
+          badge={prescribed.length > 0 ? String(prescribed.length) : undefined}
+          subtitle={
+            lastPrescribed
+              ? `Last prescribed ${formatLagosDate(new Date(lastPrescribed))}`
+              : "None yet"
+          }
+          href={prescribed.length > 0 ? "#consultations" : undefined}
+        />
+      </div>
+
+      <h2
+        id="consultations"
+        className="mt-8 scroll-mt-32 text-xl font-semibold leading-8 text-ink"
+      >
+        Consultations
+      </h2>
       {error && (
         <p role="alert" className="mt-4 text-sm text-error">
           We could not load your health record. Please try again.
         </p>
       )}
-
       {!error && rows.length === 0 && (
-        <div className="mt-6 flex flex-col items-center gap-6 py-10 text-center">
+        <div className="mt-4 flex flex-col items-center gap-6 py-6 text-center">
           <Image
             src="/brand/illustration-records.webp"
             alt="A paper hospital folder that glows teal as it comes back to life"
-            width={280}
-            height={280}
-            className="h-48 w-auto sm:h-56"
+            width={132}
+            height={132}
+            className="size-[132px]"
           />
           <div className="space-y-2">
-            <h2 className="text-xl font-semibold leading-8 text-ink">
+            <h3 className="text-xl font-semibold leading-8 text-ink">
               Your record is empty
-            </h2>
+            </h3>
             <p className="mx-auto max-w-md text-base leading-7 text-ink-muted">
               After a video visit, your doctor&apos;s notes and any prescription
               will be saved here.
@@ -161,9 +285,8 @@ export default async function PatientRecordPage() {
           </Link>
         </div>
       )}
-
       {rows.length > 0 && (
-        <ul className="mt-6 flex flex-col gap-3">
+        <ul className="mt-4 flex flex-col gap-3">
           {rows.map((row) => (
             <RecordCard key={row.id} row={row} aiOn={aiOn} />
           ))}

@@ -279,7 +279,7 @@ Rules for the executor:
     - _Requirements: 13.4, 13.6, 13.11_
 
   - [x]* 17.4 Show the plain-language recap to patients
-    - On the prescription or consultation view, show the recap labelled "AI summary" next to the doctor's note. When the Symptom_Text contains a Warning_Phrase, show the Emergency_Message before any AI summary.
+    - On the prescription or consultation view, show the recap labelled "AI summary" next to the doctor's note. Do not show the Emergency_Message on the health record (the emergency check happens at booking).
     - _Requirements: 13.5, 13.6, 13.9, 13.10, 13.11_
 
 - [x] 18. Final checkpoint - Ensure all tests pass

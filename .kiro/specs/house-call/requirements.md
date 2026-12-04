@@ -112,11 +112,11 @@ Figma frames: "Book appointment / Virtual" (59193:56998) and "Booking confirmed"
 
 #### Acceptance Criteria
 
-1. WHEN a Patient opens `/patient/appointments`, THE System SHALL list the Patient's upcoming Appointments with status `booked` and past Appointments in two separate sections.
+1. WHEN a Patient opens `/patient/appointments`, THE System SHALL always show an Upcoming section listing the Patient's Appointments with status `booked`, and SHALL show a Past section when there are past Appointments.
 2. THE System SHALL show, for each Appointment in the Patient list, the Doctor's name, specialty, the Appointment's `starts_at` in Africa/Lagos time, and status.
 3. WHILE an Appointment has status `booked`, THE System SHALL show a Join action on the Patient list, regardless of the Appointment's `starts_at`.
 4. WHILE an Appointment has status `booked` AND its `starts_at` is in the future, THE System SHALL show a Cancel action on the Patient list.
-5. WHEN a Patient has no Appointments, THE System SHALL show an empty state with a link to the doctor directory.
+5. WHEN a Patient has no upcoming Appointments, THE System SHALL show "No upcoming appointments" in the Upcoming section, with a Find a doctor link to the doctor directory.
 6. WHEN a Doctor opens `/doctor`, THE System SHALL list the Doctor's consultations for today and the upcoming days, in order of the Appointment's `starts_at`, each with the Patient's full name and Symptom_Text.
 7. WHILE an Appointment has status `booked`, THE System SHALL show a Join action on the Doctor list.
 8. THE System SHALL allow a Doctor to read the full name of Patients who have an Appointment with that Doctor, and no other Patient's profile.
@@ -173,7 +173,7 @@ Figma frames: "Health Record / Overview" (59193:60856), empty state (59193:60753
 
 #### Acceptance Criteria
 
-1. WHEN a Patient opens `/patient/record`, THE System SHALL list the Patient's completed consultations, newest first, each with the Doctor's name, the date from the Appointment's `starts_at`, and the Doctor's Consultation_Note.
+1. WHEN a Patient opens `/patient/record`, THE System SHALL show a patient header with initials avatar and name, summary cards for Appointments (the next one, or "None booked") and Prescriptions (count and last prescribed date), and then list the Patient's completed consultations, newest first, each with the Doctor's name, the date from the Appointment's `starts_at`, and the Doctor's Consultation_Note.
 2. WHEN the consultation has a Prescription, THE System SHALL show the Prescription in the list and link to a Prescription detail view.
 3. THE Prescription detail view SHALL show the Doctor, the Patient, the date from the Appointment's `starts_at`, and every Prescription_Item with medicine, dose, frequency, duration and instructions.
 4. WHEN a Patient has no completed consultations, THE System SHALL show the empty state.
@@ -249,6 +249,11 @@ Figma frames: "Health Record / Overview" (59193:60856), empty state (59193:60753
 3. WHEN the current page is the target of a header link or is below that target's path, THE App_Header SHALL mark that link with `aria-current="page"` and show it highlighted.
 4. THE App_Header SHALL show no more than one link with `aria-current="page"` at a time.
 5. WHILE the viewport is 360 pixels wide or more, THE App_Header SHALL keep every link reachable without horizontal page scrolling.
+6. WHILE the viewport is narrower than 768 pixels, THE System SHALL hide the header links and show a bottom tab bar instead, styled after Figma "Navigation" (3360:93715).
+7. WHILE a Patient is signed in on a viewport narrower than 768 pixels, THE tab bar SHALL show Home (`/patient`), Find doctors (`/patient/doctors`), Appointments (`/patient/appointments`) and Record (`/patient/record`).
+8. WHILE a Doctor is signed in on a viewport narrower than 768 pixels, THE tab bar SHALL show Home (`/doctor`).
+9. THE tab bar SHALL mark the current tab with `aria-current="page"` and show it in brand teal, with no more than one current tab at a time. Home SHALL be current only on its own page.
+10. WHILE the viewport is narrower than 768 pixels, THE App_Header SHALL show only the logo and an icon-only sign-out button that has the accessible name "Sign out".
 
 ### Requirement 13: AI summaries (optional, build last)
 
@@ -267,6 +272,6 @@ Figma frames: "Health Record / Overview" (59193:60856), empty state (59193:60753
 7. THE System SHALL instruct the AI model to restate and organise only what the Patient or Doctor wrote.
 8. THE System SHALL NOT present any AI_Summary that diagnoses, names a likely condition, or suggests a medicine or dose, and SHALL discard and hide an AI_Summary that fails the output check.
 9. THE System SHALL NOT allow the AI model to create or edit a Prescription or a Consultation_Note.
-10. WHEN a Patient's Symptom_Text contains a Warning_Phrase, THE System SHALL show the Emergency_Message before any AI_Summary is shown to that Patient.
+10. THE System SHALL NOT show the Emergency_Message on the health record. The emergency check happens at booking time (Requirement 4), and an urgent banner on a record opened days later would alarm the Patient. The recap on the health record restates the Doctor's note and never shows Symptom_Text.
 11. IF the AI request fails or times out after 15 seconds, THEN THE System SHALL hide the AI_Summary and SHALL continue to show the original text.
 12. THE System SHALL keep Symptom_Text, notes and AI_Summary text out of logs, URLs, analytics and error messages.

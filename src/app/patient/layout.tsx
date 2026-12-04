@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import AppHeader from "@/components/app-header";
+import BottomTabBar from "@/components/bottom-tab-bar";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -38,9 +39,10 @@ async function PatientGuard({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-surface">
       <AppHeader name={name} role="patient" />
-      <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6">
+      <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-6 md:pb-16">
         {children}
       </main>
+      <BottomTabBar role="patient" />
     </div>
   );
 }

@@ -21,8 +21,18 @@ export function formatLagosDateTime(date: Date): string {
     .format(date);
 }
 
+/** A date only, in Africa/Lagos time, for example "27 Apr 2026". */
+export function formatLagosDate(date: Date): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Lagos",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
 /** First letters of the first and last name, for the avatar. */
-function initials(fullName: string): string {
+export function initials(fullName: string): string {
   const parts = fullName.trim().split(/\s+/);
   const first = parts[0]?.[0] ?? "";
   const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : "";

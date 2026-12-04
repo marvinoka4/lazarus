@@ -90,20 +90,27 @@ function Section({
   title,
   items,
   now,
+  empty,
 }: {
   title: string;
   items: AppointmentRow[];
   now: number;
+  /** Shown instead of the list when there are no items. Omit to hide the section. */
+  empty?: React.ReactNode;
 }) {
-  if (items.length === 0) return null;
+  if (items.length === 0 && !empty) return null;
   return (
     <section className="mt-6">
       <h2 className="mb-3 text-xl font-semibold leading-8 text-ink">{title}</h2>
-      <ul className="flex flex-col gap-3">
-        {items.map((a) => (
-          <AppointmentCard key={a.id} appointment={a} now={now} />
-        ))}
-      </ul>
+      {items.length === 0 ? (
+        empty
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {items.map((a) => (
+            <AppointmentCard key={a.id} appointment={a} now={now} />
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
@@ -150,21 +157,26 @@ export default async function PatientAppointmentsPage() {
         </p>
       )}
 
-      {!error && rows.length === 0 && (
-        <div className="mt-6 flex flex-col items-center gap-3 rounded-card border border-divider bg-surface p-6 text-center">
-          <p className="text-base leading-7 text-ink">
-            You have no appointments yet.
-          </p>
-          <Link
-            href="/patient/doctors"
-            className="inline-flex min-h-11 items-center justify-center rounded-input bg-brand-700 px-4 text-sm font-semibold text-ink-on-brand hover:bg-brand-600"
-          >
-            Find a doctor
-          </Link>
-        </div>
+      {!error && (
+        <Section
+          title="Upcoming"
+          items={upcoming}
+          now={now}
+          empty={
+            <div className="flex flex-col items-center gap-3 rounded-card border border-divider bg-surface p-6 text-center">
+              <p className="text-base leading-7 text-ink">
+                No upcoming appointments
+              </p>
+              <Link
+                href="/patient/doctors"
+                className="inline-flex min-h-11 items-center justify-center rounded-input bg-brand-700 px-4 text-sm font-semibold text-ink-on-brand hover:bg-brand-600"
+              >
+                Find a doctor
+              </Link>
+            </div>
+          }
+        />
       )}
-
-      <Section title="Upcoming" items={upcoming} now={now} />
       <Section title="Past" items={past} now={now} />
     </div>
   );

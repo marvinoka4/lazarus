@@ -27,10 +27,13 @@ export default function SignOutButton() {
       type="button"
       onClick={handleSignOut}
       disabled={pending}
-      className="flex h-11 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium leading-[22px] text-ink transition-colors hover:bg-surface-subtle disabled:opacity-60"
+      aria-label={pending ? "Signing out" : "Sign out"}
+      className="flex size-11 items-center justify-center gap-2 rounded-lg border border-border text-sm font-medium leading-[22px] text-ink transition-colors hover:bg-surface-subtle disabled:opacity-60 md:w-auto md:px-4"
     >
-      <LogOut size={16} strokeWidth={1.5} aria-hidden />
-      {pending ? "Signing out" : "Sign out"}
+      <LogOut size={18} strokeWidth={1.5} aria-hidden />
+      <span className="hidden md:inline">
+        {pending ? "Signing out" : "Sign out"}
+      </span>
     </button>
   );
 }

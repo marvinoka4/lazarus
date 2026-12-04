@@ -13,7 +13,7 @@ export default function HeaderNav({ role }: { role: NavRole }) {
   const links = navLinksForRole(role);
 
   return (
-    <nav aria-label="Main" className="border-t border-divider">
+    <nav aria-label="Main" className="hidden border-t border-divider md:block">
       <ul className="mx-auto flex max-w-5xl gap-1 overflow-x-auto whitespace-nowrap px-4">
         {links.map((link) => {
           const active = isActivePath(pathname, link.href);
