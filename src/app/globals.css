@@ -54,6 +54,62 @@
   --shadow-lg: 0 12px 16px -4px rgba(16, 24, 40, 0.08), 0 4px 6px -2px rgba(16, 24, 40, 0.03);
 }
 
+/* ─── Landing page: folder revival ───────────────────────────────────────── */
+/* Default (reduced motion) shows the finished state with no movement. */
+.revival-glow {
+  background: radial-gradient(
+    circle,
+    rgba(2, 209, 228, 0.45) 0%,
+    rgba(2, 209, 228, 0.18) 45%,
+    rgba(2, 209, 228, 0) 70%
+  );
+  opacity: 0.9;
+}
+.revival-alive {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .revival-glow {
+    opacity: 0;
+    animation:
+      revival-glow-in 2.4s ease-out 0.4s forwards,
+      revival-glow-pulse 4s ease-in-out 2.8s infinite;
+  }
+  .revival-alive {
+    opacity: 0;
+    animation: revival-alive-in 2s ease-out 0.6s forwards;
+  }
+}
+@keyframes revival-glow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+@keyframes revival-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.06);
+  }
+}
+@keyframes revival-alive-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ─── Base ───────────────────────────────────────────────────────────────── */
 
 body {

@@ -9,6 +9,11 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"
+  ),
   title: "Lazarus by CureSync",
   description:
     "Video consultations and patient-owned health records. Kiroween 2026 entry.",
